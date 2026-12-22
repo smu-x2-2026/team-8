@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>실험 결과 비교 도우미</title>
+<title>Pinpoint · 실험 결과 비교 도우미</title>
 <meta name="claude:search" content="같은 실험 두 개의 결과와 조건을 넣으면 얼마나 다른지 막대로 보여 주고, 달라진 조건을 노란색으로 표시하는 도구. 항생제와 세포 생존율 실험은 무엇부터 확인할지 순서와 근거도 알려 준다. 항생제, 세포 생존율, ELISA, 빈 양식을 바꿔 가며 쓰는 실험 비교 계산기.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap">
 <style>
@@ -21,7 +21,7 @@ button{min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radi
 .bar .b1{background:#b793d3}.bar .b2{background:var(--mtt)}.one{margin-bottom:18px}.one h3{margin-bottom:6px;font-size:17px}.many .bar div{height:22px}.many .bar{margin-bottom:5px}.many .bar b{font-size:20px}.one p{margin:2px 0 0;font-size:15px;color:#e9dcf1}#pick{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}#pick select{width:auto;background:#371356;color:#fff;border-color:#a583c0}#bars .note{margin-top:12px}#fit{background:var(--mtt);color:#25182e;padding:14px 16px;border-radius:4px;margin-bottom:18px}#fit p{margin:4px 0 0;font-size:16px}#same{border-top:1px solid #7a53a0;padding-top:14px}#say{font-size:clamp(20px,2.6vw,26px);font-weight:700;margin:0 0 20px;line-height:1.4}.top .note{color:#dccbe8;margin:8px 0 0}.top :focus-visible{outline-color:#fff}
 @media(max-width:520px){.bar{grid-template-columns:4em 1fr 5.6em;gap:8px}}
 </style>
-<header class="top band"><div class="w"><h1>실험 결과 비교 도우미</h1><p>같은 실험의 결과 두 개를 넣으면, 무엇이 달랐는지 찾아 드려요.</p>
+<header class="top band"><div class="w"><h1>Pinpoint</h1><p>같은 실험의 결과 두 개를 넣으면, 무엇이 달랐는지 찾아 드려요.</p>
 <div class="tabs" id="tabs" role="group" aria-label="실험 종류"></div>
 <div id="pick" hidden><label for="pa">비교할 두 조</label><select id="pa"></select><span>와</span><select id="pb" aria-label="두 번째 조"></select></div><p id="say" aria-live="polite"></p><div id="bars"></div>
 <p class="note" id="sample"></p></div></header>
@@ -36,8 +36,9 @@ button{min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radi
 <section class="band" id="all" style="padding-bottom:0"><div class="w"><h2>모든 조를 한눈에</h2><p class="note">다른 조와 크게 다른 값은 노란색이에요. 단위는 mm입니다.</p><div style="overflow-x:auto"><table><thead id="ah"></thead><tbody id="ab"></tbody></table></div></div></section>
 <section class="band"><div class="w"><h2>1. 측정한 결과</h2><p class="note" id="rhelp"></p><div id="res"></div><div class="act"><button id="addr">결과 추가</button></div></div></section>
 <section class="band" style="padding-top:0"><div class="w"><h2>2. 실험 조건</h2><p class="note">달라졌거나 한쪽 기록이 빠진 조건은 노란색으로 바뀌어요. 이름도 직접 고칠 수 있어서 어떤 실험이든 넣을 수 있습니다.</p><div id="con"></div><div class="act"><button id="add">조건 추가</button><button id="reset">처음 상태로</button></div></div></section>
-<style>.next{background:light-dark(#f1e9f5,#2a1d34)}#todo{list-style:none;margin:14px 0 0;padding:0;counter-reset:n}#todo li{counter-increment:n;position:relative;padding:0 0 22px 50px}#todo li::before{content:counter(n);position:absolute;left:0;top:-2px;width:34px;height:34px;border-radius:50%;background:var(--field);color:#fff;text-align:center;line-height:34px;font-weight:700}#todo p{margin:2px 0 8px}#todo .j{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:8px}@media(max-width:520px){#todo .j{grid-template-columns:1fr}}#out{margin-top:12px;min-height:150px}.main{background:var(--field);color:#fff;border-color:var(--field)}</style>
-<section class="next band"><div class="w"><h2>3. 무엇부터 확인할까</h2><p id="intro"></p><ol id="todo"></ol>
+<style>.next{background:light-dark(#f1e9f5,#2a1d34)}.todo{list-style:none;margin:14px 0 0;padding:0;counter-reset:n}.todo li{counter-increment:n;position:relative;padding:0 0 22px 50px}.todo li::before{content:counter(n);position:absolute;left:0;top:-2px;width:34px;height:34px;border-radius:50%;background:var(--field);color:#fff;text-align:center;line-height:34px;font-weight:700}.todo p{margin:2px 0 8px}.todo .j{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:8px}@media(max-width:520px){.todo .j{grid-template-columns:1fr}}#more{border-block:1px solid var(--line);margin-bottom:22px}#more summary{min-height:44px;padding:10px 4px;font-weight:600;cursor:pointer}#out{margin-top:12px;min-height:150px}.main{background:var(--field);color:#fff;border-color:var(--field)}</style>
+<section class="next band"><div class="w"><h2>3. 무엇부터 확인할까</h2><p id="intro"></p><ol id="todo" class="todo"></ol>
+<details id="more" hidden><summary id="moret"></summary><ol id="todo2" class="todo"></ol></details>
 <div class="act"><button class="main" id="copy">비교 기록 복사</button><span id="ok" role="status" style="align-self:center"></span></div><textarea id="out" hidden aria-label="비교 기록" readonly></textarea>
 <p class="note" style="margin-top:18px">조건이 달랐다고 해서 꼭 그것이 원인은 아닙니다. 하나씩 맞춰 다시 실험해 보고, 최종 판단은 연구원이 합니다. 확인 순서는 저희가 정한 초안입니다. 입력한 내용은 이 브라우저에만 남고 다른 곳으로 보내지 않습니다.</p></div></section>
 </main>
@@ -52,13 +53,14 @@ const RULES=[
  {k:/옮겨\s*키운|계대/,t:'비슷한 횟수의 세포로 다시 비교하세요.',w:'세포를 옮겨 키운 횟수가 실험의 재현에 영향을 준다는 연구가 있습니다.',u:'https://www.nature.com/articles/s41598-025-29424-1'},
  {k:/시약|로트|묶음/,t:'같은 묶음의 시약으로 차이가 남는지 보세요.',w:'배양에 쓰는 혈청은 묶음마다 다를 수 있어 번호를 기록하라고 권합니다.',u:'https://journals.sagepub.com/doi/full/10.1177/24725552211039754'}];
 const W='https://www.pearson.com/channels/microbiology/study-guides/antimicrobial-susceptibility-testing-the-kirby-bauer-method';
+// top:1 은 먼저 볼 원인 후보. 맨 위에 보이고, 나머지는 접어 둔다
 const DISC=[
  {k:/적는\s*값|표기/,t:'적는 방법부터 하나로 맞추세요. 디스크 지름과 0은 모두 “억제대가 없다”는 뜻이라 실제 차이가 아닙니다.',w:'디스크 지름을 포함해서 재고 기록하라고 안내하는 실험 방법이 있습니다.',u:'https://microbeonline.com/antimicrobial-susceptibility-testing-procedure-modified-kirby-bauer-method/?amp=1'},
- {k:/재는\s*방법|측정/,t:'같은 방법으로 다시 재서 비교하세요. 타원 모양이면 가로와 세로 중 무엇을 쟀는지에 따라 값이 달라집니다.'},
+ {top:1,k:/재는\s*방법|측정/,t:'같은 방법으로 다시 재서 비교하세요. 타원 모양이면 가로와 세로 중 무엇을 쟀는지에 따라 값이 달라집니다.'},
  {k:/디스크/,t:'디스크가 움직인 결과는 따로 표시해 두세요. 다시 실험하기 전에는 다른 조와 바로 비교하기 어렵습니다.'},
  {k:/자란\s*모양/,t:'균을 고르게 폈는지 확인하세요.',w:'균이 빽빽하면 억제대가 작아지고, 적으면 커진다고 설명합니다.',u:W},
- {k:/균의?\s*양|접종/,t:'넣은 균의 양을 확인하세요.',w:'균이 빽빽하면 억제대가 작아지고, 적으면 커진다고 설명합니다.',u:W},
- {k:/두께/,t:'배지 두께를 확인하세요.',w:'배지가 두꺼우면 억제대가 작아지고, 얇으면 커진다고 설명합니다.',u:W},
+ {top:1,k:/균의?\s*양|접종/,t:'넣은 균의 양을 확인하세요.',w:'균이 빽빽하면 억제대가 작아지고, 적으면 커진다고 설명합니다.',u:W},
+ {top:1,k:/두께/,t:'배지 두께를 확인하세요.',w:'배지가 두꺼우면 억제대가 작아지고, 얇으면 커진다고 설명합니다.',u:W},
  {k:/농도/,t:'디스크에 넣은 항생제의 양을 확인하세요.'},
  {k:/시간|온도/,t:'배양한 시간과 온도를 확인하세요.',w:'이 실험은 균의 양, 배지, 두께, 배양 시간 등에 매우 민감하다고 합니다.',u:'https://krishi.icar.gov.in/jspui/bitstream/123456789/83207/1/9.%20Determination%20of%20AMR.pdf'}];
 const EX={
@@ -88,7 +90,7 @@ function results(){const d=D();if(S.cur=='cell'){const f=i=>{const[b,c,t]=d.res.
  return d.res.map(q=>{const n=q[0],x=at(q,1),y=at(q,2),u=(n.match(/\(([^)]+)\)/)||[])[1]||'',a=avg(x),b=avg(y);return{a,b,u:u&&' '+u,n:n.replace(/\s*\([^)]*\)/,'').trim()||'결과',max:0,none:isNone(x)&&isNone(y),bad:[x,y].some(t=>String(t).trim()==NO)}})}
 const ok=r=>isFinite(r.a)&&isFinite(r.b);
 function line(r){if(r.none)return'둘 다 억제대 없음';if(r.bad)return'한쪽을 판정하지 못해 비교할 수 없어요';if(!ok(r))return S.cur=='cell'?'빈칸, 대조군, 약 처리 값을 모두 넣어 주세요. 대조군은 빈칸보다 커야 합니다.':'두 값을 숫자로 넣어 주세요.';const d=r1(r.b-r.a);return d?`${L()[1]} 쪽이 ${Math.abs(d)}${r.u=='%'?'%p':r.u} ${/mm|cm/.test(r.u)?d>0?'커요':'작아요':d>0?'높아요':'낮아요'}`:'차이가 없어요'}
-function changes(){const RS={cell:RULES,disc:DISC}[S.cur]||[];return D().con.map((q,i)=>{const n=q[0].trim(),a=at(q,1),b=at(q,2);const A=a.trim(),B=b.trim();if(!A&&!B&&!n||(A||B)&&norm(A)==norm(B))return null;const k=RS.findIndex(r=>r.k.test(n));return{i,n:n||'이름 없는 조건',a:A||'기록 없음',b:B||'기록 없음',miss:!A||!B,both:!A&&!B,rule:RS[k],o:(!A&&!B&&!D().tip?.[n]?200:0)+(k<0?99:k)}}).filter(Boolean).sort((x,y)=>x.o-y.o)}
+function changes(){const RS={cell:RULES,disc:DISC}[S.cur]||[];return D().con.map((q,i)=>{const n=q[0].trim(),a=at(q,1),b=at(q,2);const A=a.trim(),B=b.trim();if(!A&&!B&&!n||(A||B)&&norm(A)==norm(B))return null;const k=RS.findIndex(r=>r.k.test(n));return{i,n:n||'이름 없는 조건',a:A||'기록 없음',b:B||'기록 없음',miss:!A||!B,both:!A&&!B,rule:RS[k],o:RS[k]?.top?k-100:(!A&&!B&&!D().tip?.[n]?200:0)+(k<0?99:k)}}).filter(Boolean).sort((x,y)=>x.o-y.o)}
 function calc(){const R=results(),live=R.filter(r=>!r.none&&!r.bad),bad=R.filter(r=>r.bad),same=R.filter(r=>r.none),m=Math.max(...R.map(r=>Math.max(r.max,r.a||0,r.b||0)),0)||1,mixed=new Set(R.map(r=>r.u)).size>1;
  $('bars').className=R.length>1?'many':'';
  $('bars').replaceChildren(...live.map(r=>{const top=mixed?Math.max(r.max,r.a||0,r.b||0)||1:m;return el('div',{className:'one'},...(R.length>1?[el('h3',{},r.n)]:[]),...[r.a,r.b].map((v,i)=>{const f=el('i',{className:'b'+(i+1)});f.style.width=isFinite(v)?Math.max(0,Math.min(100,v/top*100))+'%':'0';return el('div',{className:'bar'},el('span',{},L()[i]),el('div',{},f),el('b',{},isFinite(v)?r1(v)+(r.u=='%'?'%':r.u):'–'))}),...(R.length>1?[el('p',{},line(r))]:[]))}),
@@ -100,7 +102,7 @@ function calc(){const R=results(),live=R.filter(r=>!r.none&&!r.bad),bad=R.filter
  $('say').textContent=(R.length>1?`결과 ${R.length}개 중 ${dif}개가 실제로 달라요.`:R[0]?R[0].n+': '+line(R[0])+(ok(R[0])?'.':''):'결과를 넣어 주세요.')+(good.length||same.length?cs.replace('없고요.','없어요.'):'');
  [...$('con').querySelectorAll('.row')].forEach((e,i)=>{const x=c.find(y=>y.i==i);e.classList.toggle('d',!!x&&!x.both);e.querySelector('.tag').textContent=x?.both?'둘 다 기록이 없어요':x?.miss?'한쪽 기록이 없어요':'';e.querySelector('.tag').hidden=!x?.miss});
  $('sample').textContent=S.cur=='disc'?'실제 수업 레포트 네 개에서 옮긴 값입니다. 레포트에 없는 조건은 비워 두었어요.':'예시로 지어낸 숫자입니다. 아래에서 바꾸면 바로 다시 계산해요.';overview();$('sample').hidden=S.cur=='my'||JSON.stringify(D())!=JSON.stringify(EX[S.cur]);
- $('intro').textContent=!c.length?'기록된 조건은 모두 같아요. 입력을 잘못하지 않았는지 보고, 아직 적지 않은 조건이 있는지 떠올려 보세요.':S.cur=='cell'||S.cur=='disc'?'확인할 순서대로 보여 드려요.':'달라진 조건이에요. 확인 순서 추천은 아직 세포 생존율과 항생제 실험만 됩니다. 한 번에 하나씩 맞춰 보세요.';
+ $('intro').textContent=!c.length?'기록된 조건은 모두 같아요. 입력을 잘못하지 않았는지 보고, 아직 적지 않은 조건이 있는지 떠올려 보세요.':c[0].rule?.top?'먼저 볼 조건부터 순서대로 보여 드려요.':S.cur=='cell'||S.cur=='disc'?'확인할 순서대로 보여 드려요.':'달라진 조건이에요. 확인 순서 추천은 아직 세포 생존율과 항생제 실험만 됩니다. 한 번에 하나씩 맞춰 보세요.';
  todo(c);keep()}
 function overview(){const d=D();$('all').hidden=$('pick').hidden=!d.cols;if(!d.cols)return;
  $('ah').replaceChildren(el('tr',{},el('th',{},'결과'),...d.cols.map(c=>el('th',{},c))));
@@ -108,10 +110,11 @@ function overview(){const d=D();$('all').hidden=$('pick').hidden=!d.cols;if(!d.c
   return el('tr',{},el('th',{scope:'row'},q[0].replace(/\s*\(.*\)/,'')),...v.map((t,i)=>{const e=el('td',{},z[i]?'없음':t.trim()||'–');if(!z[i]&&isFinite(n[i])&&g.length>2&&Math.abs(n[i]-md)/md>.3)e.className='far';return e}))}));
  ['pa','pb'].forEach((id,k)=>{const s=$(id);s.replaceChildren(...d.cols.map((c,i)=>el('option',{value:String(i)},c)));s.value=String(d.pick[k]);s.onchange=()=>{const v=+s.value,o=d.pick[1-k];if(v==o)d.pick[1-k]=d.pick[k];d.pick[k]=v;draw();$(id).focus()}})}
 let last='';
-function todo(c){const sig=S.cur+pk()+JSON.stringify(c);if(sig==last)return;last=sig;$('todo').replaceChildren(...c.map((x,n)=>{const id=S.cur+':'+pk()+x.n,j=S.j[id]||(S.j[id]={s:'아직 확인 전',m:''});
+function todo(c){const sig=S.cur+pk()+JSON.stringify(c);if(sig==last)return;last=sig;const li=c.map((x,n)=>{const id=S.cur+':'+pk()+x.n,j=S.j[id]||(S.j[id]={s:'아직 확인 전',m:''});
  const sel=el('select',{id:'s'+n,'aria-label':x.n+' 확인 결과'},...['아직 확인 전','원인일 수 있음','원인이 아님'].map(o=>el('option',{},o)));sel.value=j.s;sel.onchange=()=>{j.s=sel.value;keep()};
  const me=el('input',{id:'m'+n,placeholder:'판단한 이유',value:j.m,'aria-label':x.n+' 판단한 이유'});me.oninput=()=>{j.m=me.value;keep()};
- return el('li',{},el('h3',{},x.both?`${x.n}: 둘 다 기록 없음`:`${x.n}: ${x.a} / ${x.b}`),el('p',{},(x.miss?'먼저 빠진 기록을 찾아 채워 주세요. ':'')+(x.rule?x.rule.t:x.miss?'':'이 조건을 똑같이 맞춰 다시 비교해 보세요.')),...((T=>T?[el('p',{},el('b',{},T))]:[])((T=>T&&(T[pk()]||(D().pick?.includes(2)?T.x:'')))(D().tip?.[x.n]))),...(x.rule?.w?[el('p',{className:'note'},x.rule.w+' ',el('a',{href:x.rule.u,target:'_blank',rel:'noopener'},'근거 자료'))]:[]),el('div',{className:'j'},sel,me))}))}
+ return el('li',{},el('h3',{},x.both?`${x.n}: 둘 다 기록 없음`:`${x.n}: ${x.a} / ${x.b}`),el('p',{},(x.miss?'먼저 빠진 기록을 찾아 채워 주세요. ':'')+(x.rule?x.rule.t:x.miss?'':'이 조건을 똑같이 맞춰 다시 비교해 보세요.')),...((T=>T?[el('p',{},el('b',{},T))]:[])((T=>T&&(T[pk()]||(D().pick?.includes(2)?T.x:'')))(D().tip?.[x.n]))),...(x.rule?.w?[el('p',{className:'note'},x.rule.w+' ',el('a',{href:x.rule.u,target:'_blank',rel:'noopener'},'근거 자료'))]:[]),el('div',{className:'j'},sel,me))});
+ const t=c.filter(x=>x.rule?.top).length||c.length,rest=c.length-t;$('todo').replaceChildren(...li.slice(0,t));$('todo2').replaceChildren(...li.slice(t));$('todo2').style.counterReset='n '+t;$('more').hidden=!rest;$('moret').textContent=`그 밖에 확인할 조건 ${rest}개 더 보기`}
 function rows(box,list,isCon){const cellR=S.cur=='cell'&&!isCon;box.replaceChildren(el('div',{className:'g h'},el('span',{},isCon?'조건':'항목'),el('span',{},L()[0]),el('span',{},L()[1]),el('span')),...list.map((r,i)=>{
  const f=k=>{const e=el('input',{id:(isCon?'c':'r')+i+k,value:at(r,k),'aria-label':`${r[0]||'새 조건'} ${['이름',...L()][k]}`,placeholder:k?'':isCon?'예: 온도':'예: 농도 (pg/mL)'});e.oninput=()=>{r[ix(k)]=e.value;calc()};return e};
  const x=isCon||S.cur!='cell'&&list.length>1?el('button',{className:'x','aria-label':(r[0]||'빈 줄')+' 지우기',onclick:()=>{list.splice(i,1);draw()}},'×'):el('span');
