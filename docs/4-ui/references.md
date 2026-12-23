@@ -16,6 +16,7 @@
 | 10 | Veeva Vault 조사 화면 (제3자 사이트 캡처) | ③ 확인 순서 | 지금 단계를 위쪽에, 항목별 개수를 왼쪽에 보여 준다 | 어디까지 확인했고 무엇이 남았는지 알 수 있다 (Must 3) | 승인 절차, 원인을 확정하는 기능, 많은 메뉴 | https://softwareconnect.com/roundups/best-pharmaceutical-qms/ | hkgtgt87-rgb |
 | 11 | GOV.UK 할 일 목록 | ③ 확인 순서 | 항목마다 "완료"와 "미완료"를 글자로 보여 준다 | 확인한 것과 빠진 기록을 색 없이도 구분할 수 있다 (Must 2, 3) | 항목마다 다른 페이지로 넘어가는 방식 | https://design-system.service.gov.uk/components/task-list/ | dltofk0123-prog |
 | 12 | Tectra (Behance 작품) | ①②③ 전체 느낌 | 큰 선 그림 위에 숫자 카드를 띄우고, 한 가지 색에 강조색만 조금 쓴다 | 배지 그림 위에서 두 지름의 차이를 먼저 볼 수 있다 (Must 1) | 건물 그림과 파란색, 홍보용 합성 사진 | https://www.behance.net/gallery/225852373/Tectra-Construction-SaaS-UX-UI-Design | dltofk0123-prog |
+| 13 | LabFlow (Behance 작품) | ①②③ 메뉴 | 왼쪽에 세로 메뉴를 두고 지금 화면을 흰색으로 강조한다 | 입력, 비교, 확인 순서를 쉽게 오갈 수 있다 (Must 1, 2, 3) | 팀, 알림, 검색 메뉴와 위쪽에 겹친 메뉴 | https://www.behance.net/gallery/259939625/LabFlow-Laboratory-Management-SaaS-Platform | dltofk0123-prog |
 
 화면 구성 방식과 분위기만 참고했고 로고, 그림, 색은 가져오지 않았다. "왜" 칸의 Must와 Should는 [PRD](../2-prd/PRD.md)의 핵심 기능이다.
 
