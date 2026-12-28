@@ -4,7 +4,7 @@
 
 **[바로 써 보기](https://dltofk0123-prog.github.io/pinpoint/)** | **[2분 시연 영상](https://youtu.be/Uy8jmauC1xQ)**
 
-![Pinpoint 처음 화면](docs/readme/1-home.png)
+![Pinpoint 홈 화면](docs/readme/1-home.png)
 
 항균제 디스크 확산 시험의 보고서 두 개를 넣으면, 억제대 지름과 시험 조건 9개를 비교해 무엇이 달랐는지 보여 주는 웹 앱입니다.
 
