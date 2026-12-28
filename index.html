@@ -213,7 +213,7 @@ nav [aria-current],.nav button[aria-current],.mode [aria-current]{background:#d3
 <nav aria-label="화면"><button data-go="home">처음</button><button data-go="in" id="navin">입력</button><button data-go="cmp">비교</button><button data-go="hist">저장 기록</button></nav><span></span></header>
 <main>
 <section id="home">
-<div class="hero"><div class="say"><span class="only">항균제 감수성 시험<i></i>디스크 확산법</span><h1 tabindex="-1" class="grow">억제대 크기가 이전과 <span class="nb">다를 때,</span> 달라진 조건을 <span class="nb">찾아 드려요</span></h1><p>디스크 확산법으로 한 시험 보고서 두 개를 넣으면 억제대 지름과 시험 조건 9개를 비교해요. 지금은 이 시험만 비교할 수 있어요.</p><div class="btns"><button class="btn" data-go="in">보고서 넣기</button><button class="btn g" data-demo="cmp" id="demo">예시로 먼저 보기</button></div></div><div class="scene" id="sc0"></div></div>
+<div class="hero"><div class="say"><span class="only">항균제 감수성 시험<i></i>디스크 확산법<i></i>로컬 OCR</span><h1 tabindex="-1" class="grow">억제대 크기가 이전과 <span class="nb">다를 때,</span> 달라진 조건을 <span class="nb">찾아 드려요</span></h1><p>디스크 확산법으로 한 시험 보고서 두 개를 넣으면 로컬 OCR로 글자를 읽어 칸을 채우고, 억제대 지름과 시험 조건 9개를 비교해요. 지금은 이 시험만 비교할 수 있어요.</p><div class="btns"><button class="btn" data-go="in">보고서 넣기</button><button class="btn g" data-demo="cmp" id="demo">예시로 먼저 보기</button></div></div><div class="scene" id="sc0"></div></div>
 <div class="sect ocr"><div class="ocr-t"><h2 class="grow">시험 기록서를 넣으면,<br><em>칸이 저절로 채워져요.</em></h2><p>로컬 OCR로 보고서의 글자를 읽어요. 로컬 OCR은 사진이나 스캔 속 글자를 <b>쓰고 있는 기기 안에서</b> 읽는 기능이에요.</p>
 <dl><div><dt>읽는 양식은 하나예요</dt><dd>디스크 확산 시험 기록서의 표에 맞춰 날짜, 억제대 지름, 시험 조건 9개를 찾아요.</dd></div><div><dt>PDF, 사진, 스캔을 넣을 수 있어요</dt><dd>조금 기울거나 그림자가 진 사진은 반듯하게 펴서 읽어요.</dd></div><div><dt>칸마다 두 번 이상 읽어요</dt><dd>다르게 읽히거나 이상한 값은 "확인해 주세요"라고 알려 드려요. 확인해야 비교할 수 있어요.</dd></div><div><dt>보고서를 밖으로 보내지 않아요</dt><dd>읽는 일은 모두 쓰고 있는 컴퓨터나 휴대폰의 브라우저 안에서 끝나요.</dd></div></dl></div>
 <figure class="ocr-f"><table><caption>디스크 확산 시험 기록서</caption><tbody><tr><th scope="row">시험 일자</th><td>2026년 12월 22일</td></tr><tr><th scope="row">시험 균주</th><td>대장균 시험 균주 A</td></tr><tr><th scope="row">후보 물질</th><td>PX-01</td></tr><tr><th scope="row">디스크에 넣은 양</th><td>10 µg</td></tr><tr><th scope="row">균의 양</th><td>0.5 McFarland</td></tr><tr><th scope="row">배지 두께</th><td>4.8 mm</td></tr><tr><th scope="row">배지 제조 번호</th><td>MH-27</td></tr><tr><th scope="row">배양 조건</th><td>35°C, 18시간</td></tr><tr><th scope="row">재는 방법</th><td>가로와 세로의 평균</td></tr><tr><th scope="row">억제대 지름</th><td>평균 28.5 mm</td></tr><tr><th scope="row">대조균 결과</th><td>정상 범위 안</td></tr></tbody></table><figcaption>[예시] 지어낸 값이에요. 이 11칸을 읽어서 채워요.</figcaption></figure></div>
@@ -224,7 +224,7 @@ nav [aria-current],.nav button[aria-current],.mode [aria-current]{background:#d3
 </section>
 <section id="in" hidden>
 <div class="mode" role="group" aria-label="입력 방법"><button aria-current="true">보고서 넣기</button><button id="hand">직접 적기</button></div>
-<div class="top"><div><h1 tabindex="-1">보고서 두 개를 넣어 주세요</h1><p>적힌 값을 찾아서 칸을 채워 드려요. 보고서는 이 기기 밖으로 보내지 않아요.</p></div><div></div></div>
+<div class="top"><div><h1 tabindex="-1">보고서 두 개를 넣어 주세요</h1><p>로컬 OCR로 보고서의 글자를 읽어서 칸을 채워 드려요. 보고서는 이 기기 밖으로 보내지 않아요.</p></div><div></div></div>
 <div class="grid" style="margin-top:0"><label class="drop s6" id="uz0"><input type="file" id="uf0" accept=".pdf,image/png,image/jpeg,image/webp" aria-label="이전 시험 보고서 고르기"><b>이전 시험 보고서</b><span class="pick">파일 고르기</span><p class="fn" id="un0"></p><p id="us0" role="status">여기로 파일을 끌어다 놓아도 돼요</p><progress id="ub0" max="1" value="0" hidden aria-label="읽은 정도"></progress></label><label class="drop s6" id="uz1"><input type="file" id="uf1" accept=".pdf,image/png,image/jpeg,image/webp" aria-label="이번 시험 보고서 고르기"><b>이번 시험 보고서</b><span class="pick">파일 고르기</span><p class="fn" id="un1"></p><p id="us1" role="status">여기로 파일을 끌어다 놓아도 돼요</p><progress id="ub1" max="1" value="0" hidden aria-label="읽은 정도"></progress></label></div>
 <p class="upm" id="upmsg" role="status"></p>
 <div class="btns" style="margin-top:12px"><button class="btn" id="next" disabled>읽은 값 확인하기</button></div>
@@ -234,7 +234,7 @@ nav [aria-current],.nav button[aria-current],.mode [aria-current]{background:#d3
 <section id="fix" hidden>
 <div class="mode" role="group" aria-label="입력 방법"><button data-go="in">보고서 넣기</button><button aria-current="true" id="m2">직접 적기</button></div>
 <div class="top"><div><h1 tabindex="-1" id="fh"></h1><p id="fp" role="status"></p></div><div><button class="sm" id="undo" hidden>되돌리기</button><button class="sm" id="clear">모두 비우기</button></div></div>
-<p class="upm" id="leg" style="margin:0 0 12px" hidden>값 아래에는 보고서에 적힌 그대로를 보여 줘요. 연한 파란색 줄은 두 시험이 다른 조건이에요.</p><div class="grid" style="margin-top:0"><div class="s8 form" id="form"></div><aside class="s4 side"><h3>적은 지름대로 그려져요</h3><div id="live"></div></aside></div>
+<p class="upm" id="howr" style="margin:0 0 4px;font-weight:600;color:#0a3fd0" hidden></p><p class="upm" id="leg" style="margin:0 0 12px" hidden>값 아래에는 보고서에 적힌 그대로를 보여 줘요. 연한 파란색 줄은 두 시험이 다른 조건이에요.</p><div class="grid" style="margin-top:0"><div class="s8 form" id="form"></div><aside class="s4 side"><h3>적은 지름대로 그려져요</h3><div id="live"></div></aside></div>
 <div class="bar" id="bar"><p id="cnt" role="status"></p><button class="btn" id="cmpgo">비교하기</button></div>
 </section>
 <section id="cmp" hidden>
@@ -754,12 +754,12 @@ function take(i, file, sample) {
   const me = ++ticket[i]; REP[i] = null; $('un' + i).textContent = file.name; setSt(i, '차례를 기다리고 있어요', 0); drawUp();
   return busy = busy.then(async () => {
     if (me !== ticket[i]) return;
-    setSt(i, '보고서를 열고 있어요', 0); onStep = p => me === ticket[i] && setSt(i, `글자를 읽고 있어요 ${Math.round(p * 100)}%`, p);
+    setSt(i, '보고서를 열고 있어요', 0); onStep = p => me === ticket[i] && setSt(i, `로컬 OCR로 글자를 읽고 있어요 ${Math.round(p * 100)}%`, p);
     try {
       const { r, how } = await readFile(file), other = how !== 'PDF' && !r._form; if (me !== ticket[i]) return;
       const n = found(r); if (!n) throw Error('조건을 하나도 못 찾았어요. 표로 된 보고서인지 봐 주세요.');
       REP[i] = { r, how, sample }; const c = Object.values(r).filter(x => x.state === 'check').length;
-      setSt(i, `항목 11개 중 ${n}개를 찾았어요.${c ? ` 확인할 값이 ${c}개 있어요.` : ''}${other ? ' 정해진 양식의 표를 못 찾았어요. 모든 값을 확인해 주세요.' : how !== 'PDF' && n - c < 6 ? ' 사진이 흐려서 잘 안 읽혔어요. 다시 찍거나 PDF로 넣어 주세요.' : ''}`);
+      setSt(i, `${how === 'PDF' ? 'PDF에 든 글자에서' : '로컬 OCR로'} 항목 11개 중 ${n}개를 찾았어요.${c ? ` 확인할 값이 ${c}개 있어요.` : ''}${other ? ' 정해진 양식의 표를 못 찾았어요. 모든 값을 확인해 주세요.' : how !== 'PDF' && n - c < 6 ? ' 사진이 흐려서 잘 안 읽혔어요. 다시 찍거나 PDF로 넣어 주세요.' : ''}`);
     } catch (e) { if (me === ticket[i]) setSt(i, /[가-힣]/.test(e.message || '') ? e.message : '읽는 중에 문제가 생겼어요. 파일을 다시 넣어 주세요.', undefined, 1); }
     drawUp(); if (REP[0] && REP[1] && me === ticket[i] && !$('in').hidden) useReports(); // 두 개를 다 읽으면 바로 칸을 채워 보여 준다
   });
@@ -787,7 +787,7 @@ function drawNote() {
     d.innerHTML = (WHY[o.state] ? `<span>${WHY[o.state](o)}</span>` : '') + (o.crop ? `<img src="${o.crop}" alt="보고서 사진에서 오린 부분">` : raw ? `<span>보고서: ${h(raw.length > 44 ? raw.slice(0, 44) + '…' : raw)}</span>` : '') + (o.state === 'check' && o.v ? '<button class="sm">이 값이 맞아요</button>' : '');
     if (!d.innerHTML) return; b.append(d); const y = d.querySelector('button'); if (y) y.onclick = () => { o.state = 'ok'; drawIn(); const n = left()[0]; (n ? ROW[n[0]][n[1] + 1] : $('cmpgo')).focus({ preventScroll: !n }); };
   }));
-  const n = left().length, read = F.some(x => NOTE[x[0]].some(Boolean)); $('leg').hidden = !read; $('m2').textContent = read ? '읽은 값 확인' : '직접 적기'; $('fh').textContent = read ? '읽은 값이 맞는지 봐 주세요' : '두 시험의 값을 골라 주세요';
+  const n = left().length, read = F.some(x => NOTE[x[0]].some(Boolean)); $('leg').hidden = $('howr').hidden = !read; $('howr').textContent = [0, 1].map(i => { const o = F.map(x => NOTE[x[0]][i]).find(Boolean); return o && o.how ? `${i ? '이번' : '이전'} 시험은 ${o.how === 'PDF' ? 'PDF에 든 글자를 그대로 가져왔어요.' : `로컬 OCR로 ${o.how === '사진' ? '사진' : '스캔한 PDF'}의 글자를 읽었어요.`}` : ''; }).join(' ').trim(); $('m2').textContent = read ? '읽은 값 확인' : '직접 적기'; $('fh').textContent = read ? '읽은 값이 맞는지 봐 주세요' : '두 시험의 값을 골라 주세요';
   $('fp').textContent = n ? `확인할 값이 ${n}개 남았어요. 맞으면 "이 값이 맞아요"를 누르고, 틀리면 고쳐 주세요.` : read ? '모든 값을 확인할 준비가 됐어요. 틀린 값은 바로 고칠 수 있어요.' : '누르거나 밀어서 고를 수 있어요. 모르는 칸은 비워 두세요. "기록 없음"으로 남겨 두고 비교해요.';
   $('cmpgo').textContent = n ? `확인할 값 ${n}개 보기` : '비교하기';
 }
