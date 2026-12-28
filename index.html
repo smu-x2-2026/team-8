@@ -384,6 +384,19 @@ nav [aria-current],.nav button[aria-current],.mode [aria-current]{background:#d3
 .chip.m,#cond.rows>li:not(.hd)>span.chip.m,#dif [data-status=m] em{background:#fff!important;color:#4a5f96!important;border:1px dashed #7aa2ff}
 .chip.s,#cond.rows>li:not(.hd)>span.chip.s{background:#d3e0ff!important;color:#111111!important}
 @media screen and (min-width:641px) and (max-width:1000px){header{display:grid;grid-template-columns:auto 1fr;gap:16px;padding:12px 0}header nav{justify-content:flex-end}header>span{display:none}}
+</style><style id="trend">
+#pmc{position:static!important}
+#hist .mode{margin:20px 0 16px}#hl[hidden],#tr[hidden]{display:none!important}
+#tr .c{margin-bottom:16px}#tr .soft{color:#4a5f96}
+.tsel{display:block;max-width:460px;font-weight:600}.tsel select{display:block;width:100%;margin-top:6px}
+.tnum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0 26px}.tnum div{background:#f0f4ff;border-radius:6px;padding:12px 16px}.tnum dt{font-size:14px;color:#4a5f96}.tnum dd{margin:2px 0 0;font-size:22px;font-weight:700;color:#111111}.tnum small{font-size:15px;font-weight:600;color:#0a3fd0}
+.tw h2{font-size:22px;font-weight:700}.tw{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px;align-items:start}.tsc{overflow-x:auto;margin-top:10px}.tsc svg{display:block;width:100%;height:auto}
+.tsc g[role]{cursor:pointer;outline:none}.tsc g[role]:hover circle,.tsc g[role]:focus-visible circle{stroke:#1d5cff;stroke-width:5}
+.tleg{list-style:none;display:flex;flex-wrap:wrap;gap:6px 18px;margin:10px 0 6px;padding:0;font-size:14px}.tleg li{display:flex;align-items:center;gap:7px}.tleg i{width:14px;height:14px;border-radius:50%;background:#d3e0ff;border:2px solid #0b2a86}.tleg i.d{background:#0b2a86}
+.tdet{background:#f0f4ff;border:1px solid #c9d8ff;border-radius:8px;padding:20px}.tdh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}.tdh h3{margin:0}.tdh b{font-size:22px;color:#0a3fd0}.tdet .tsel{margin:12px 0 8px}.tdet ul{list-style:none;margin:12px 0;padding:0;display:grid;gap:8px}.tdet li{background:#fff;border-radius:6px;padding:10px 12px;display:grid;gap:2px;overflow-wrap:anywhere}.tdet .btn{margin:14px 0 0}
+.tcnt{list-style:none;margin:14px 0 0;padding:0}.tcnt li{display:grid;grid-template-columns:150px 50px minmax(0,1fr);gap:8px 12px;align-items:center;padding:10px 0;border-top:1px solid #c9d8ff}.tcnt li>span{color:#4a5f96}.tcnt li>div{display:flex;flex-wrap:wrap;gap:8px}.tcnt button{border:1px solid #c9d8ff;border-radius:6px;background:#fff;color:#4a5f96;padding:8px 12px;min-height:44px;font-size:15px}.tcnt button b{color:#111111}.tcnt button:hover{background:#f0f4ff}
+@media screen and (max-width:1000px){.tw{grid-template-columns:minmax(0,1fr)}}
+@media screen and (max-width:640px){.tnum{grid-template-columns:1fr 1fr;gap:8px}.tcnt li{grid-template-columns:1fr auto}.tcnt li>div{grid-column:1/-1}}
 </style></head><body><div class="page">
 <header><button class="logo" data-go="home" aria-label="Pinpoint 홈으로"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 178 48" width="534" height="144" role="img" aria-label="Pinpoint"><path transform="rotate(0 24 24)" fill="#1d5cff" d="M24 16 Q18 8 24 2 Q30 8 24 16Z"/><path transform="rotate(30 24 24)" fill="#7aa2ff" d="M24 16 Q18 8 24 5 Q30 8 24 16Z"/><path transform="rotate(60 24 24)" fill="#c9d8ff" d="M24 16 Q18 8 24 2 Q30 8 24 16Z"/><path transform="rotate(90 24 24)" fill="#7aa2ff" d="M24 16 Q18 8 24 5 Q30 8 24 16Z"/><path transform="rotate(120 24 24)" fill="#1d5cff" d="M24 16 Q18 8 24 2 Q30 8 24 16Z"/><path transform="rotate(150 24 24)" fill="#7aa2ff" d="M24 16 Q18 8 24 5 Q30 8 24 16Z"/><path transform="rotate(180 24 24)" fill="#c9d8ff" d="M24 16 Q18 8 24 2 Q30 8 24 16Z"/><path transform="rotate(210 24 24)" fill="#7aa2ff" d="M24 16 Q18 8 24 5 Q30 8 24 16Z"/><path transform="rotate(240 24 24)" fill="#1d5cff" d="M24 16 Q18 8 24 2 Q30 8 24 16Z"/><path transform="rotate(270 24 24)" fill="#7aa2ff" d="M24 16 Q18 8 24 5 Q30 8 24 16Z"/><path transform="rotate(300 24 24)" fill="#c9d8ff" d="M24 16 Q18 8 24 2 Q30 8 24 16Z"/><path transform="rotate(330 24 24)" fill="#7aa2ff" d="M24 16 Q18 8 24 5 Q30 8 24 16Z"/><circle cx="24" cy="24" r="5" fill="#0a3fd0"/><text x="53" y="35" textLength="120" lengthAdjust="spacingAndGlyphs" font-family="Georgia, Times New Roman, serif" font-size="37" letter-spacing="-1.6" font-weight="400" fill="#111111">Pinpoint</text></svg></button>
 <nav aria-label="화면"><button data-go="home">처음</button><button data-go="in" id="navin">입력</button><button data-go="cmp">비교</button><button data-go="hist">저장 기록</button></nav><span></span></header>
@@ -419,10 +432,10 @@ nav [aria-current],.nav button[aria-current],.mode [aria-current]{background:#d3
 <div class="grid"><div class="c s12" id="w9"><h2>조건 9개 비교</h2><p>조각을 누르면 무엇이 어떻게 다른지 그림으로 보여 줘요.</p><div class="w9"><div id="wh"></div><div class="det" id="det" aria-live="polite"></div></div><details><summary>9개를 표로 보기</summary><p class="cap" style="margin-top:4px">다른 조건, 빠진 기록, 같은 조건 순서로 보여 줘요.</p><ul class="rows" id="cond"></ul></details></div>
 <div class="c s8" id="why9"><h2>왜 달라졌을까요?</h2><p>달라진 조건이 억제대 크기에 주는 영향을 자료에서 찾아 견줘 봤어요. 조건 하나만 보고 원인이라고 정할 수는 없어요.</p><div id="rs"></div></div>
 <div class="c s4" id="pmc"><h2>억제대 지름</h2><div id="pm"></div><p class="cap">억제대를 위에서 본 모습이에요. 두 원은 같은 비율로 그렸어요.</p></div>
-<div class="c s12"><h2>비교 결과 저장하기</h2><p>저장하면 메뉴의 "저장 기록"에서 언제든 다시 열 수 있어요. 다음에 또 값이 다를 때 전에는 무엇이 달랐는지 찾아보는 곳이에요.</p><div class="save" style="display:block"><label for="memo">내 판단 메모</label><textarea id="memo" rows="2" style="margin:8px 0 14px" placeholder="예: 배지를 부은 양을 확인해 보기로 함"></textarea></div><div class="save"><label id="hbox">기록 이름<input id="hname" maxlength="80"></label><button class="btn hsave" style="margin:0"></button><button class="sm" id="print-report">PDF 보고서로 받기</button></div><p class="hmsg" role="status"></p></div></div>
+<div class="c s12"><h2>비교 결과 저장하기</h2><p>저장하면 메뉴의 "저장 기록"에서 다시 열고, PDF 보고서로 받고, 날짜별로 모아 볼 수 있어요.</p><div class="save" style="display:block"><label for="memo">내 판단 메모</label><textarea id="memo" rows="2" style="margin:8px 0 14px" placeholder="예: 배지를 부은 양을 확인해 보기로 함"></textarea></div><div class="save"><label id="hbox">기록 이름<input id="hname" maxlength="80"></label><button class="btn hsave" style="margin:0"></button></div><p class="hmsg" role="status"></p></div></div>
 <p class="note">조건이 다르다고 해서 그것이 원인이라는 뜻은 아니에요. 최종 판단은 연구원이 해요. 처음 들어 있는 물질, 균주, 날짜와 값은 모두 [예시]예요.</p>
 </section>
-<section id="hist" hidden><div class="top"><div><h1 tabindex="-1">저장한 비교 기록</h1><p><span id="hn"></span>이 기기의 이 브라우저에만 남아요. 다른 기기에서는 보이지 않고, 브라우저 기록을 지우면 함께 지워질 수 있어요.</p></div><div><button class="sm" id="hx">엑셀에서 여는 파일로 받기</button></div></div><ul class="hl" id="hl"></ul></section><section id="report" class="report" hidden></section></main></div>
+<section id="hist" hidden><div class="top"><div><h1 tabindex="-1">저장한 비교 기록</h1><p><span id="hn"></span>이 기기의 이 브라우저에만 남아요. 다른 기기에서는 보이지 않고, 브라우저 기록을 지우면 함께 지워질 수 있어요.</p></div><div><button class="sm" id="hx">엑셀에서 여는 파일로 받기</button></div></div><div class="mode" role="group" aria-label="저장 기록 보기 방법"><button id="hv0" aria-current="true">기록 목록</button><button id="hv1">날짜별로 모아 보기</button></div><ul class="hl" id="hl"></ul><div id="tr" hidden></div></section><section id="report" class="report" hidden></section></main></div>
 <!-- 글꼴: Pretendard 1.3.9 (SIL Open Font License 1.1). 인터넷 없이도 나오게 파일 안에 넣었다 -->
 <style id="b-font">/*
 Copyright (c) 2021, Kil Hyung-jin (https://github.com/orioncactus/pretendard),
@@ -1147,7 +1160,7 @@ function drawSave() {
   if (CUR && !hisGet().some(r => r.id === CUR)) CUR = null;
   $('hname').placeholder = autoName(); $('hbox').hidden = !!CUR;
   document.querySelectorAll('.hsave').forEach(b => b.textContent = CUR ? '저장 기록 보기' : '저장하기');
-  document.querySelectorAll('.hmsg').forEach(p => p.textContent = hisErr || (CUR ? '저장했어요. 메모를 고치면 저절로 같이 저장돼요.' : ''));
+  document.querySelectorAll('.hmsg').forEach(p => p.textContent = hisErr || (CUR ? '저장했어요. PDF 보고서는 저장 기록에서 받을 수 있어요. 메모를 고치면 저절로 같이 저장돼요.' : ''));
 }
 document.querySelectorAll('.hsave').forEach(b => b.onclick = () => CUR ? go('hist', 1) : hisSave());
 const withV = (r, f) => { const s = JSON.stringify(V); Object.assign(V, r.v); try { return f(); } finally { Object.assign(V, JSON.parse(s)); } };
@@ -1159,12 +1172,13 @@ function drawHis() {
     const s = sum(r), m = h(memoOf(r)).replace(/\n/g, '<br>');
     return `<li class="c" data-id="${h(r.id)}"><div class="hd2"><div><h2>${h(r.name)}</h2><p class="soft">${stamp(r.at)}에 저장${r.from === 'own' ? '' : ' [예시]'}</p></div><div class="num">${s.ok ? Math.abs(s.d) + '<small>mm 차이</small>' : '<small>지름 기록 없음</small>'}</div></div>
 <dl><dt>억제대 지름</dt><dd>이전 ${s.a > 0 ? s.a + 'mm' : '기록 없음'}, 이번 ${s.b > 0 ? s.b + 'mm' : '기록 없음'}</dd><dt>달라진 조건</dt><dd>${s.diff.join(', ') || '없음'}</dd><dt>빠진 기록</dt><dd>${s.miss.join(', ') || '없음'}</dd><dt>내 판단 메모</dt><dd>${m || '아직 적지 않았어요'}</dd></dl>
-<div class="btns">${ask === r.id ? '<p role="alert"><b>이 기록을 지울까요? 지우면 되돌릴 수 없어요.</b></p><button class="sm" data-a="del">지우기</button><button class="sm" data-a="no">그대로 두기</button>' : '<button class="btn g" data-a="open">다시 열기</button><button class="sm" data-a="ask">지우기</button>'}</div></li>`;
+<div class="btns">${ask === r.id ? '<p role="alert"><b>이 기록을 지울까요? 지우면 되돌릴 수 없어요.</b></p><button class="sm" data-a="del">지우기</button><button class="sm" data-a="no">그대로 두기</button>' : '<button class="btn g" data-a="open">다시 열기</button><button class="sm" data-a="pdf">PDF 보고서로 받기</button><button class="sm" data-a="ask">지우기</button>'}</div></li>`;
   }).join('') : '<li class="c"><h2>아직 저장한 기록이 없어요</h2><p>비교 화면에서 "저장하기"를 누르면 여기에 쌓여요.</p><div class="btns"><button class="btn" data-a="in">보고서 넣기</button></div></li>';
 }
 $('hl').onclick = e => {
   const b = e.target.closest('button'); if (!b) return; const id = b.closest('li.c').dataset.id, a = b.dataset.a;
   if (a === 'in') return go('in', 1);
+  if (a === 'pdf') { const r = hisGet().find(x => x.id === id); return r ? printRec(r) : drawHis(); }
   if (a === 'open') {
     const r = hisGet().find(x => x.id === id); if (!r) return drawHis();
     F.forEach(([k]) => { V[k] = [...r.v[k]]; NOTE[k] = [null, null]; }); const y = new Date(r.at).getFullYear(); V.date = V.date.map(v => { const m = /^(\d+)월 (\d+)일$/.exec(v); return m ? `${y}-${m[1].padStart(2, '0')}-${m[2].padStart(2, '0')}` : v; }); MEMO[0] = memoOf(r);
@@ -1180,8 +1194,89 @@ $('hx').onclick = () => {
     ...hisGet().map(r => { const s = sum(r); return [r.name, stamp(r.at), r.from === 'own' ? '' : '예시', ...F.flatMap(([k]) => r.v[k]), s.ok ? Math.abs(s.d) : '', s.diff.join(', '), s.miss.join(', '), memoOf(r)]; })];
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + rows.map(r => r.map(q).join(',')).join('\r\n')], { type: 'text/csv' })); a.download = 'Pinpoint_저장기록.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
 };
+// ---- 쌓인 기록 모아 보기. 저장한 비교에 든 시험을 날짜순으로 늘어놓는다. 원인은 정하지 않는다
+let TV = 0, TG = null, TS = null, TB = null, TEX = false;
+const nk = (k, s) => withV({ v: { [k]: [s, s] } }, () => key(k, 0));
+const dOf = (v, at) => { const m = /^(\d+)월 (\d+)일$/.exec(v); return m ? `${new Date(at).getFullYear()}-${m[1].padStart(2, '0')}-${m[2].padStart(2, '0')}` : v; };
+// 같은 시험이 여러 비교에 들어 있으면 한 번만 센다
+function testsOf(A) {
+  const T = []; let skip = 0;
+  for (const r of A) for (const i of [0, 1]) {
+    const v = Object.fromEntries(F.map(([k]) => [k, String(r.v[k][i] || '').trim()])); v.date = dOf(v.date, r.at);
+    if (!Object.values(v).some(Boolean)) continue;
+    const mm = withV({ v: { mm: [v.mm, v.mm] } }, () => num('mm', 0));
+    if (!(mm > 0) || !/^\d{4}-\d\d-\d\d$/.test(v.date) || !v.drug || !v.strain) { skip++; continue; }
+    const same = T.find(x => x.mm === mm && x.v.date === v.date && COND.every(([k]) => !x.v[k] || !v[k] || nk(k, x.v[k]) === nk(k, v[k])));
+    if (same) { for (const [k] of COND) same.v[k] = same.v[k] || v[k]; if (r.from !== 'own') same.ex = true; }
+    else T.push({ mm, v, ex: r.from !== 'own' });
+  }
+  return { T: T.sort((a, b) => a.v.date < b.v.date ? -1 : a.v.date > b.v.date ? 1 : 0), skip };
+}
+const two = (a, b, f) => withV({ v: Object.fromEntries(F.map(([k]) => [k, [a.v[k], b.v[k]]])) }, f);
+const TEXA = [['2026-10-13', '31.5', '4.0', 'MH-21', '가로와 세로의 평균', '35°C, 18시간'], ['2026-10-27', '32', '4.0', 'MH-21', '가로와 세로의 평균', '35°C, 18시간'], ['2026-11-10', '29.5', '4.5', 'MH-22', '가로와 세로의 평균', '35°C, 18시간'], ['2026-11-24', '31.5', '4.0', 'MH-24', '가로와 세로의 평균', '35°C, 18시간'], ['2026-12-08', '32', '4.0', 'MH-24', '가로와 세로의 평균', '35°C, 18시간'], ['2026-12-22', '28.5', '4.8', 'MH-27', '가로와 세로의 평균', '35°C, 18시간']]
+  .map(([date, mm, thick, lot, how, inc]) => ({ mm: +mm, ex: true, v: { date, mm, thick, lot, how, inc, amount: '0.5 McFarland', strain: '대장균 시험 균주 A', drug: 'PX-01', dose: '10µg', qc: '정상 범위 안' } }));
+function drawTrend() {
+  const { T, skip } = TEX ? { T: TEXA, skip: 0 } : testsOf(hisGet()), G = new Map();
+  T.forEach(t => { const k = nk('drug', t.v.drug) + '|' + nk('strain', t.v.strain); G.has(k) ? G.get(k).push(t) : G.set(k, [t]); });
+  const keys = [...G.keys()].sort((a, b) => G.get(b).length - G.get(a).length), box = $('tr');
+  if (!keys.length || G.get(keys[0]).length < 2) {
+    box.innerHTML = `<div class="c"><h2>모아 볼 시험이 아직 모자라요</h2><p>같은 후보 물질과 같은 균주로 한 시험이 2개 이상 쌓이면 날짜순으로 보여 줘요. 비교 하나를 저장하면 시험 2개가 쌓여요.</p><div class="btns"><button class="btn" data-t="in">보고서 넣기</button><button class="sm" data-t="ex">예시로 먼저 보기</button></div></div>`; return;
+  }
+  if (!G.has(TG)) { TG = keys[0]; TS = null; }
+  const S = G.get(TG), n = S.length, cmp2 = (p, t) => two(p, t, () => ({ d: gap(p.mm, t.mm), diff: by('d'), miss: by('m') }));
+  const C = S.map((t, i) => i ? cmp2(S[i - 1], t) : null);
+  const big = C.reduce((m, c, i) => c && (m < 0 || Math.abs(c.d) > Math.abs(C[m].d)) ? i : m, -1);
+  if (TS === null || TS >= n) { TS = big > 0 ? big : n - 1; TB = null; }
+  if (TB === null || TB >= TS) TB = TS - 1; // 견줄 시험. 고르지 않으면 바로 앞 시험
+  const sg = d => d ? (d > 0 ? '+' : '−') + Math.abs(d) + 'mm' : '그대로', L = S.map(t => t.mm), lo = Math.min(...L), hi = Math.max(...L);
+  // 그림: 점 하나가 시험 하나
+  const W = Math.max(box.clientWidth > 700 ? 640 : 320, n * 84 + 60), H = 270, step = [1, 2, 5, 10].find(s => (hi - lo + 2) / s <= 6) || 20;
+  let y0 = Math.floor((lo - .5) / step) * step, y1 = Math.ceil((hi + .5) / step) * step; if (y1 - y0 < 2 * step) y1 += step;
+  const X = i => 58 + (W - 100) * (n < 2 ? .5 : i / (n - 1)), Y = v => 218 - (v - y0) / (y1 - y0) * 176, dt = s => { const [, m, d] = s.split('-'); return `${+m}/${+d}`; };
+  let g = TS ? [TB, TS].map(i => `<rect x="${X(i) - 34}" y="20" width="68" height="244" rx="6" fill="#f0f4ff"/>`).join('') : `<rect x="${X(0) - 34}" y="20" width="68" height="244" rx="6" fill="#f0f4ff"/>`; for (let v = y0; v <= y1; v += step) g += `<path d="M44 ${Y(v)}H${W - 8}" stroke="#d3e0ff"/><text x="36" y="${Y(v) + 5}" text-anchor="end" font-size="13" fill="#4a5f96">${v}</text>`;
+  g += `<path d="M${S.map((t, i) => X(i) + ' ' + Y(t.mm)).join('L')}" fill="none" stroke="#7aa2ff" stroke-width="2.5"/>`;
+  if (TS) g += `<path d="M${X(TB)} ${Y(S[TB].mm)}L${X(TS)} ${Y(S[TS].mm)}" stroke="#1d5cff" stroke-width="4"/>`;
+  g += S.map((t, i) => { const c = C[i], k = c && c.diff.length ? 'd' : 's', yr = !i || S[i - 1].v.date.slice(0, 4) !== t.v.date.slice(0, 4);
+    return `<g role="button" tabindex="0" data-i="${i}" aria-pressed="${i === TS}" aria-label="${isoFull(t.v.date)}, ${t.mm}mm${c ? k === 'd' ? ', 앞 시험과 조건 ' + c.diff.length + '개가 달라요' : ', 앞 시험과 다른 조건 없음' : ', 첫 시험'}"><rect x="${X(i) - 34}" y="20" width="68" height="244" fill="transparent"/><circle cx="${X(i)}" cy="${Y(t.mm)}" r="8" fill="${k === 'd' ? '#0b2a86' : '#d3e0ff'}" stroke="#0b2a86" stroke-width="2"/><text x="${X(i)}" y="${Y(t.mm) - 16}" text-anchor="middle" font-size="15" font-weight="700" fill="#111111">${t.mm}</text><text x="${X(i)}" y="242" text-anchor="middle" font-size="14" fill="#111111">${dt(t.v.date)}</text>${yr ? `<text x="${X(i)}" y="259" text-anchor="middle" font-size="12" fill="#4a5f96">${t.v.date.slice(0, 4)}</text>` : ''}</g>`; }).join('');
+  const t = S[TS], p = S[TB], c = TS ? cmp2(p, t) : null, nm9 = k => COND.find(x => x[0] === k)[1], shw = (a, b, k) => two(a, b, () => [show(k, 0), show(k, 1)].map(h));
+  const det = `<div class="tdh"><h3>${isoFull(t.v.date)}</h3>${c ? `<b>${sg(c.d)}</b>` : ''}</div>` + (c ? `<label class="tsel">견줄 시험<select id="tbase">${S.slice(0, TS).map((x, i) => `<option value="${i}"${i === TB ? ' selected' : ''}>${isoFull(x.v.date)}, ${x.mm}mm${i === TS - 1 ? ' (바로 앞)' : ''}</option>`).reverse().join('')}</select></label><p class="soft">${p.mm}mm → ${t.mm}mm</p>${c.diff.length ? `<ul>${c.diff.map(k => { const [a, b] = shw(p, t, k); return `<li><b>${nm9(k)}</b><span>${a} → ${b}</span></li>`; }).join('')}</ul>` : '<p>적힌 조건 중에 다른 것은 없어요.</p>'}${c.miss.length ? `<p class="soft">기록이 없어 견주지 못한 조건: ${c.miss.map(nm9).join(', ')}</p>` : ''}<button class="btn" data-t="cmp">두 시험 자세히 비교하기</button>` : `<p>지름 ${t.mm}mm. 가장 먼저 한 시험이라 견줄 앞 시험이 없어요.</p>`);
+  const cnt = COND.map(([k, nm]) => ({ nm, a: C.map((c, i) => c && c.diff.includes(k) ? i : 0).filter(Boolean) })).filter(x => x.a.length).sort((a, b) => b.a.length - a.a.length);
+  const quiet = C.map((c, i) => c && !c.diff.length ? i : 0).filter(Boolean), row = (nm, a) => `<li><b>${nm}</b><span>${a.length}번</span><div>${a.map(i => `<button data-t="go" data-i="${i}">${dt(S[i].v.date)} <b>${sg(C[i].d)}</b></button>`).join('')}</div></li>`;
+  box.innerHTML = `${TEX ? '<p class="note"><b>[예시]</b> 지어낸 시험 6개예요. 저장한 기록에는 들어가지 않아요. <button class="sm" data-t="own">내 기록 보기</button></p>' : ''}
+<div class="c"><label class="tsel">후보 물질과 균주<select id="tsel">${keys.map(k => { const x = G.get(k); return `<option value="${h(k)}"${k === TG ? ' selected' : ''}>${h(x[0].v.drug)}, ${h(x[0].v.strain)} (시험 ${x.length}개)</option>`; }).join('')}</select></label>
+<dl class="tnum"><div><dt>시험</dt><dd>${n}개</dd></div><div><dt>가장 작은 지름</dt><dd>${lo}mm</dd></div><div><dt>가장 큰 지름</dt><dd>${hi}mm</dd></div><div><dt>가장 크게 바뀐 날</dt><dd>${big > 0 && C[big].d ? `${dt(S[big].v.date)} <small>${sg(C[big].d)}</small>` : '없음'}</dd></div></dl>
+<div class="tw"><div><h2>날짜별 억제대 지름</h2><div class="tsc" tabindex="-1"><svg viewBox="0 0 ${W} ${H}" style="min-width:${Math.min(W, n * 64 + 60)}px" role="group" aria-label="날짜별 억제대 지름"><text x="8" y="14" font-size="13" fill="#4a5f96">지름(mm)</text>${g}</svg></div>
+<ul class="tleg"><li><i class="d"></i>바로 앞 시험과 조건이 달라요</li><li><i></i>다른 조건 없음, 또는 첫 시험</li></ul><p class="cap">점 하나가 시험 하나예요. 가는 선은 날짜 순서로 이은 것이고, 굵은 선은 지금 견주는 두 시험을 이은 것이에요. 점 사이 간격은 실제 날짜 간격과 달라요. 세로 눈금은 ${y0}mm부터 시작해요.${S.some(x => x.ex) && !TEX ? ' [예시] 값이 섞여 있어요.' : ''}</p></div>
+<div class="tdet" aria-live="polite">${det}</div></div></div>
+<div class="c"><h2>조건이 바뀐 날 지름 변화</h2><p>조건마다 바뀐 날과, 그날 지름이 앞 시험보다 얼마나 달랐는지 모았어요. 한 날에 여러 조건이 함께 바뀌었을 수 있어서 이것만으로 원인을 정할 수는 없어요.</p><ul class="tcnt">${cnt.map(x => row(x.nm, x.a)).join('')}${quiet.length ? row('다른 조건 없음', quiet) : ''}</ul></div>
+${skip ? `<p class="note">날짜, 지름, 후보 물질, 균주 중에 빠진 것이 있는 시험 ${skip}개는 넣지 않았어요.</p>` : ''}`;
+  const sc = box.querySelector('.tsc'); sc.scrollLeft = X(TS) / W * sc.scrollWidth - sc.clientWidth / 2;
+  if ($('tbase')) $('tbase').onchange = e => { TB = +e.target.value; drawTrend(); $('tbase').focus({ preventScroll: true }); };
+  $('tsel').onchange = e => { TG = e.target.value; TS = TB = null; drawTrend(); $('tsel').focus(); };
+}
+const isoFull = s => { const [y, m, d] = s.split('-'); return `${y}년 ${+m}월 ${+d}일`; };
+function trPick(i, f) { TS = i; TB = null; drawTrend(); if (f) $('tr').querySelector(`g[data-i="${i}"]`).focus({ preventScroll: true }); }
+$('tr').onclick = e => {
+  const g = e.target.closest('g[data-i]'); if (g) return trPick(+g.dataset.i, 1);
+  const b = e.target.closest('[data-t]'); if (!b) return; const a = b.dataset.t;
+  if (a === 'in') return go('in', 1);
+  if (a === 'ex' || a === 'own') { TEX = a === 'ex'; TG = TS = TB = null; drawTrend(); return $('hist').querySelector('h1').focus({ preventScroll: true }); }
+  if (a === 'go') { trPick(+b.dataset.i, 1); return $('tr').querySelector('.tw').scrollIntoView({ block: 'center' }); }
+  const S = (TEX ? TEXA : testsOf(hisGet()).T).filter(t => nk('drug', t.v.drug) + '|' + nk('strain', t.v.strain) === TG), p = S[TB], t = S[TS];
+  F.forEach(([k]) => { V[k] = [p.v[k], t.v[k]]; NOTE[k] = [null, null]; }); MEMO[0] = ''; from = p.ex && t.ex ? 'sample' : p.ex || t.ex ? 'mixed' : 'own'; pick = null; back = null; $('undo').hidden = true; CUR = null; go('cmp', 1);
+};
+$('tr').onkeydown = e => { const g = e.target.closest('g[data-i]'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); trPick(+g.dataset.i, 1); } };
+function histView(v) { TV = v; $('hl').hidden = !!v; $('tr').hidden = !v; $('hv0').toggleAttribute('aria-current', !v); $('hv1').toggleAttribute('aria-current', !!v); for (const i of [0, 1]) if (i === v) $('hv' + i).setAttribute('aria-current', 'true'); if (v) drawTrend(); }
+$('hv0').onclick = () => histView(0); $('hv1').onclick = () => histView(1);
+let trW = innerWidth; addEventListener('resize', () => { if (innerWidth !== trW) { trW = innerWidth; if (TV && !$('hist').hidden) drawTrend(); } });
+// 저장한 기록을 그대로 PDF 보고서로 만든다. 지금 적던 값은 바꾸지 않는다
+function printRec(r) {
+  const m = [...MEMO], f = from; MEMO[0] = memoOf(r); from = ['own', 'sample', 'mixed'].includes(r.from) ? r.from : 'mixed';
+  try { withV({ v: { ...r.v, date: r.v.date.map(x => dOf(x, r.at)) } }, buildReport); } finally { MEMO.splice(0, MEMO.length, ...m); from = f; }
+  print();
+}
 // ---- 화면 옮기기
-const VIEW=['home','in','fix','cmp','hist'],DRAW={in:drawUp,fix:()=>drawIn(1),cmp:drawCmp,hist:()=>{ask=null;drawHis()}};let inMode='in';
+const VIEW=['home','in','fix','cmp','hist'],DRAW={in:drawUp,fix:()=>drawIn(1),cmp:drawCmp,hist:()=>{ask=null;TEX=false;TG=TS=TB=null;drawHis();$('hist').hidden=false;histView(TV)}};let inMode='in';
 function go(v,f){const w=v==='cmp'&&left().length;if(w)v='fix';if(v==='in'||v==='fix')inMode=v;DRAW[v]&&DRAW[v]();for(const i of VIEW)$(i).hidden=i!==v;document.querySelectorAll('nav [data-go]').forEach(b=>b.dataset.go===(v==='fix'?'in':v)?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));if(f){scrollTo(0,0);$(v).querySelector('h1').focus({preventScroll:true})}if(w)toCheck()}
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.id==='navin'?inMode:b.dataset.go,1)));
 const demo=id=>{reset(1,'sample');$('undo').hidden=true;go('cmp',1);if(id)$(id).scrollIntoView({block:'start'})};
@@ -1214,6 +1309,4 @@ function buildReport(){
  const review=(reasons().map(k=>`<div class="report-box"><b>${h(head(k))}</b><p class="report-note">${h(K9[k][0])} ${valid&&d?FIT[fit(k)]+'.':''}${K9[k][1]?` 근거: ${h(K9[k][1])}`:''}</p></div>`).join('')||'<div class="report-box">기록된 조건 중에 다른 것은 없어요.</div>')+`<h2>내 판단 메모</h2><div class="report-box">${h(MEMO[0]||'기록 없음')}</div>`;
  $('report').innerHTML=`<header class="report-head"><div class="report-meta">PINPOINT · 시험 결과 비교 및 연구원 검토</div><h1>시험 비교 보고서 <span class="ex">${label}</span></h1><div class="report-meta">출력일: ${new Date().toLocaleDateString('ko-KR')} · 값 차이 = 이번 시험 − 이전 시험</div></header><h2>억제대 지름 비교</h2>${num('mm',0)>0&&num('mm',1)>0?`<div class="rp">${pair('mm',true)}</div>`:''}<div class="report-box"><b>이전:</b> ${h(show('mm',0)||'기록 없음')}　　<b>이번:</b> ${h(show('mm',1)||'기록 없음')}　　<b>변화량:</b> ${valid?(d>0?'+':'')+d+' mm':'계산할 수 없음'}</div><h2>시험 정보 및 조건 비교</h2><table><thead><tr><th>항목</th><th>이전 시험</th><th>이번 시험</th><th>비교</th></tr></thead><tbody>${rows}</tbody></table><h2>달라진 조건과 알려진 영향</h2>${review}<div class="report-footer">이 보고서는 시험 기록 비교를 돕습니다. 조건 차이만으로 원인을 확정하거나 임상적 감수성을 판정하지 않습니다. 최종 판단은 연구원이 수행합니다.</div>`;
 }
-function printReport(){buildReport();window.print()}
-$('print-report').onclick=printReport;
 </script></body></html>
