@@ -215,7 +215,7 @@ nav [aria-current],.nav button[aria-current],.mode [aria-current]{background:#d3
 <section id="home">
 <div class="hero"><div class="say"><span class="only">항균제 감수성 시험<i></i>디스크 확산법<i></i>로컬 OCR</span><h1 tabindex="-1" class="grow">억제대 크기가 이전과 <span class="nb">다를 때,</span> 달라진 조건을 <span class="nb">찾아 드려요</span></h1><p>디스크 확산법으로 한 시험 보고서 두 개를 넣으면 로컬 OCR로 글자를 읽어 칸을 채우고, 억제대 지름과 시험 조건 9개를 비교해요. 지금은 이 시험만 비교할 수 있어요.</p><div class="btns"><button class="btn" data-go="in">보고서 넣기</button><button class="btn g" data-demo="cmp" id="demo">예시로 먼저 보기</button></div></div><div class="scene" id="sc0"></div></div>
 <div class="sect ocr"><div class="ocr-t"><h2 class="grow">시험 기록서를 넣으면,<br><em>칸이 저절로 채워져요.</em></h2><p>로컬 OCR로 보고서의 글자를 읽어요. 로컬 OCR은 사진이나 스캔 속 글자를 <b>쓰고 있는 기기 안에서</b> 읽는 기능이에요.</p>
-<dl><div><dt>읽는 양식은 하나예요</dt><dd>디스크 확산 시험 기록서의 표에 맞춰 날짜, 억제대 지름, 시험 조건 9개를 찾아요.</dd></div><div><dt>PDF, 사진, 스캔을 넣을 수 있어요</dt><dd>조금 기울거나 그림자가 진 사진은 반듯하게 펴서 읽어요.</dd></div><div><dt>칸마다 두 번 이상 읽어요</dt><dd>다르게 읽히거나 이상한 값은 "확인해 주세요"라고 알려 드려요. 확인해야 비교할 수 있어요.</dd></div><div><dt>보고서를 밖으로 보내지 않아요</dt><dd>읽는 일은 모두 쓰고 있는 컴퓨터나 휴대폰의 브라우저 안에서 끝나요.</dd></div></dl></div>
+<dl><div><dt>읽는 양식은 하나예요</dt><dd>디스크 확산 시험 기록서의 표에 맞춰 날짜, 억제대 지름, 시험 조건 9개를 찾아요.</dd></div><div><dt>PDF, 워드, 한글 파일, 사진을 넣을 수 있어요</dt><dd>워드와 한글 파일은 적힌 글자를 그대로 가져와요. 조금 기울거나 그림자가 진 사진은 반듯하게 펴서 읽어요.</dd></div><div><dt>칸마다 두 번 이상 읽어요</dt><dd>다르게 읽히거나 이상한 값은 "확인해 주세요"라고 알려 드려요. 확인해야 비교할 수 있어요.</dd></div><div><dt>보고서를 밖으로 보내지 않아요</dt><dd>읽는 일은 모두 쓰고 있는 컴퓨터나 휴대폰의 브라우저 안에서 끝나요.</dd></div></dl></div>
 <figure class="ocr-f"><table><caption>디스크 확산 시험 기록서</caption><tbody><tr><th scope="row">시험 일자</th><td>2026년 12월 22일</td></tr><tr><th scope="row">시험 균주</th><td>대장균 시험 균주 A</td></tr><tr><th scope="row">후보 물질</th><td>PX-01</td></tr><tr><th scope="row">디스크에 넣은 양</th><td>10 µg</td></tr><tr><th scope="row">균의 양</th><td>0.5 McFarland</td></tr><tr><th scope="row">배지 두께</th><td>4.8 mm</td></tr><tr><th scope="row">배지 제조 번호</th><td>MH-27</td></tr><tr><th scope="row">배양 조건</th><td>35°C, 18시간</td></tr><tr><th scope="row">재는 방법</th><td>가로와 세로의 평균</td></tr><tr><th scope="row">억제대 지름</th><td>평균 28.5 mm</td></tr><tr><th scope="row">대조균 결과</th><td>정상 범위 안</td></tr></tbody></table><figcaption>[예시] 지어낸 값이에요. 이 11칸을 읽어서 채워요.</figcaption></figure></div>
 <div class="sect home-feature-section"><div class="home-intro"><h2 class="grow">기록을 모아,<br><em>차이를 검토해요.</em></h2></div>
 <div class="car" id="car" role="group" aria-label="할 수 있는 일 세 가지"><div class="track" id="track"></div><button class="arr" id="cp" aria-label="앞의 소개"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="arr" id="cn" aria-label="다음 소개"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
@@ -225,11 +225,11 @@ nav [aria-current],.nav button[aria-current],.mode [aria-current]{background:#d3
 <section id="in" hidden>
 <div class="mode" role="group" aria-label="입력 방법"><button aria-current="true">보고서 넣기</button><button id="hand">직접 적기</button></div>
 <div class="top"><div><h1 tabindex="-1">보고서 두 개를 넣어 주세요</h1><p>로컬 OCR로 보고서의 글자를 읽어서 칸을 채워 드려요. 보고서는 이 기기 밖으로 보내지 않아요.</p></div><div></div></div>
-<div class="grid" style="margin-top:0"><label class="drop s6" id="uz0"><input type="file" id="uf0" accept=".pdf,image/png,image/jpeg,image/webp" aria-label="이전 시험 보고서 고르기"><b>이전 시험 보고서</b><span class="pick">파일 고르기</span><p class="fn" id="un0"></p><p id="us0" role="status">여기로 파일을 끌어다 놓아도 돼요</p><progress id="ub0" max="1" value="0" hidden aria-label="읽은 정도"></progress></label><label class="drop s6" id="uz1"><input type="file" id="uf1" accept=".pdf,image/png,image/jpeg,image/webp" aria-label="이번 시험 보고서 고르기"><b>이번 시험 보고서</b><span class="pick">파일 고르기</span><p class="fn" id="un1"></p><p id="us1" role="status">여기로 파일을 끌어다 놓아도 돼요</p><progress id="ub1" max="1" value="0" hidden aria-label="읽은 정도"></progress></label></div>
+<div class="grid" style="margin-top:0"><label class="drop s6" id="uz0"><input type="file" id="uf0" accept=".pdf,.docx,.doc,.hwp,.hwpx,image/png,image/jpeg,image/webp" aria-label="이전 시험 보고서 고르기"><b>이전 시험 보고서</b><span class="pick">파일 고르기</span><p class="fn" id="un0"></p><p id="us0" role="status">여기로 파일을 끌어다 놓아도 돼요</p><progress id="ub0" max="1" value="0" hidden aria-label="읽은 정도"></progress></label><label class="drop s6" id="uz1"><input type="file" id="uf1" accept=".pdf,.docx,.doc,.hwp,.hwpx,image/png,image/jpeg,image/webp" aria-label="이번 시험 보고서 고르기"><b>이번 시험 보고서</b><span class="pick">파일 고르기</span><p class="fn" id="un1"></p><p id="us1" role="status">여기로 파일을 끌어다 놓아도 돼요</p><progress id="ub1" max="1" value="0" hidden aria-label="읽은 정도"></progress></label></div>
 <p class="upm" id="upmsg" role="status"></p>
 <div class="btns" style="margin-top:12px"><button class="btn" id="next" disabled>읽은 값 확인하기</button></div>
 <div class="try"><div><b>지금 넣을 보고서가 없나요?</b><p>지어낸 연습용 보고서 두 개를 대신 넣어서, 칸이 채워지는 모습을 볼 수 있어요.</p></div><button class="sm" id="smp">연습용 보고서 넣어 보기</button></div>
-<p class="note"><b>디스크 확산 시험 기록서</b> 양식에 맞춰 읽어요. PDF가 가장 정확하고, 사진과 스캔도 읽어요. 사진은 표의 네 모서리가 모두 나오게 찍어 주세요. 손글씨는 읽지 못해요. 사진 한 장에 5초에서 10초쯤 걸려요.</p>
+<p class="note"><b>디스크 확산 시험 기록서</b> 양식에 맞춰 읽어요. PDF, 워드(docx, doc), 한글(hwp, hwpx) 파일이 가장 정확하고, 사진과 스캔도 읽어요. 사진은 표의 네 모서리가 모두 나오게 찍어 주세요. 손글씨는 읽지 못해요. 사진 한 장에 5초에서 10초쯤 걸려요.</p>
 </section>
 <section id="fix" hidden>
 <div class="mode" role="group" aria-label="입력 방법"><button data-go="in">보고서 넣기</button><button aria-current="true" id="m2">직접 적기</button></div>
@@ -720,10 +720,104 @@ async function readPic(bmp) {
   for (const k in r) if (r[k].state === 'ok' || r[k].state === 'blank') r[k].state = 'check';
   return r;
 }
+// ---- 워드(docx, doc)와 한글(hwpx, hwp) 읽기. 글자가 이미 들어 있어서 OCR 없이 그대로 가져온다
+const isOcr = how => /사진|스캔/.test(how), u8 = (u, a, n) => u.subarray(a, a + n), view = u => new DataView(u.buffer, u.byteOffset, u.byteLength), BIG = 8e7;
+async function inflate(u) {
+  const r = new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader(), out = []; let n = 0;
+  try { for (;;) { const { done, value } = await r.read(); if (done) break; out.push(value); if ((n += value.length) > BIG) throw Error('파일이 너무 커요. 더 작은 파일을 넣어 주세요.'); } } catch (e) { if (!n || n > BIG) throw e; }
+  return new Uint8Array(await new Blob(out).arrayBuffer());
+}
+// docx와 hwpx는 여러 파일을 묶은 것이다. 이름과 자리를 찾아 둔다
+function unzip(u) {
+  const d = view(u), z = {}; let e = u.length - 22; while (e >= 0 && d.getUint32(e, true) !== 0x06054b50) e--; if (e < 0) throw Error('zip');
+  for (let p = d.getUint32(e + 16, true), n = d.getUint16(e + 10, true); n-- && d.getUint32(p, true) === 0x02014b50;) {
+    const l = d.getUint16(p + 28, true), how = d.getUint16(p + 10, true), size = d.getUint32(p + 20, true), at = d.getUint32(p + 42, true);
+    z[new TextDecoder().decode(u8(u, p + 46, l))] = { size, get: () => { const b = u8(u, at + 30 + d.getUint16(at + 26, true) + d.getUint16(at + 28, true), size); return how ? inflate(b) : b; } };
+    p += 46 + l + d.getUint16(p + 30, true) + d.getUint16(p + 32, true);
+  }
+  return z;
+}
+// 표의 한 줄은 글 한 줄로, 칸 사이는 빈칸으로 바꾼다
+const flat = s => s.replace(/\s+/g, ' ').trim();
+function xmlText(u) {
+  const doc = new DOMParser().parseFromString(new TextDecoder().decode(u), 'application/xml'); if (doc.querySelector('parsererror')) throw Error('xml');
+  const go = (n, inT) => {
+    if (n.nodeType === 3) return inT ? n.data : ''; if (n.nodeType !== 1) return '';
+    const k = n.localName; if (/^(pPr|rPr|sectPr|tblPr|del|moveFrom|Fallback)$/.test(k)) return '';
+    if (k === 'sym') return { F06D: 'µ', F0B0: '°', F0B1: '±' }[(n.getAttributeNS(n.namespaceURI, 'char') || '').toUpperCase()] || '';
+    if (/^(tab|fwSpace|nbSpace)$/.test(k)) return ' '; if (/^(br|cr|lineBreak)$/.test(k)) return '\n';
+    const s = [...n.childNodes].map(x => go(x, inT || k === 't'));
+    return k === 'tr' ? s.map(flat).filter(Boolean).join(' ') + '\n' : k === 'tbl' ? '\n' + s.join('') + '\n' : k === 'p' ? s.join('') + '\n' : k === 'tc' ? flat(s.join('')) : s.join('');
+  };
+  return go(doc.documentElement);
+}
+// doc와 hwp는 파일 안에 작은 폴더가 들어 있는 옛 형식이다
+function openOle(u) {
+  const d = view(u), S = 1 << d.getUint16(30, true), M = 1 << d.getUint16(32, true), END = 0xfffffffa, sec = i => u8(u, (i + 1) * S, S), fat = [], chain = (s, t) => { const o = []; for (; s < END && o.length <= t.length; s = t[s]) o.push(s); return o; };
+  const ints = b => { const v = view(b); return Array.from({ length: b.length >> 2 }, (_, i) => v.getUint32(i * 4, true)); }, join = a => { const o = new Uint8Array(a.reduce((n, x) => n + x.length, 0)); let p = 0; for (const x of a) { o.set(x, p); p += x.length; } return o; };
+  const dif = ints(u8(u, 76, 436)); for (let s = d.getUint32(68, true), n = 0; s < END && n++ < 999;) { const a = ints(sec(s)); s = a.pop(); dif.push(...a); }
+  for (const s of dif) if (s < END) for (const x of ints(sec(s))) fat.push(x);
+  const read = s => join(chain(s, fat).map(sec)), dir = read(d.getUint32(48, true)), D = view(dir), mf = ints(read(d.getUint32(60, true))), root = read(D.getUint32(116, true)), z = {}, seen = new Set();
+  const walk = (i, path) => {
+    const p = i * 128; if (i >= END || p >= dir.length || seen.has(i)) return; seen.add(i);
+    const name = path + new TextDecoder('utf-16le').decode(u8(dir, p, Math.max(0, D.getUint16(p + 64, true) - 2))), s = D.getUint32(p + 116, true), size = D.getUint32(p + 120, true);
+    walk(D.getUint32(p + 68, true), path); walk(D.getUint32(p + 72, true), path);
+    if (dir[p + 66] === 1) walk(D.getUint32(p + 76, true), name + '/'); else z[name] = { size, get: () => (size < 4096 ? join(chain(s, mf).map(i => u8(root, i * M, M))) : read(s)).subarray(0, size) };
+  };
+  walk(D.getUint32(76, true), ''); return z;
+}
+function hwpText(u) {
+  const d = view(u), out = { t: '' }, T = [];
+  const shut = L => { while (T.length && L <= T.at(-1).L) { const b = T.pop(), R = []; for (const c of b.c) (R[c.r] ||= []).push(c); (T.at(-1)?.c.at(-1) || out).t += '\n' + R.filter(Boolean).map(r => r.sort((a, b) => a.x - b.x).map(c => flat(c.t)).filter(Boolean).join(' ')).join('\n') + '\n'; } };
+  for (let p = 0; p + 4 <= u.length;) {
+    const h = d.getUint32(p, true), tag = h & 1023, L = h >>> 10 & 1023; let n = h >>> 20; p += 4; if (n === 4095) { n = d.getUint32(p, true); p += 4; } if (p + n > u.length) break;
+    shut(L);
+    if (tag === 71 && n >= 4 && d.getUint32(p, true) === 0x74626c20) T.push({ L, c: [], on: false }); // 표
+    else if (tag === 77 && T.length) T.at(-1).on = true;
+    else if (tag === 72 && T.length && T.at(-1).on && L === T.at(-1).L + 1 && n >= 12) T.at(-1).c.push({ x: d.getUint16(p + 8, true), r: d.getUint16(p + 10, true), t: '' });
+    else if (tag === 67) { let s = ''; for (let i = 0; i + 2 <= n; i += 2) { const c = d.getUint16(p + i, true); if (c > 31) s += String.fromCharCode(c); else if (c === 10 || c === 13) s += '\n'; else if (c === 30 || c === 31) s += ' '; else if (c && c < 24) { if (c === 9) s += ' '; i += 14; } } (T.at(-1)?.c.at(-1) || out).t += s + '\n'; }
+    p += n;
+  }
+  shut(0); return out.t;
+}
+function docText(z) {
+  const w = z.WordDocument.get(), d = view(w), f = d.getUint16(10, true); if (f & 256) throw Error('비밀번호가 걸린 파일은 열 수 없어요.');
+  const c = z[f & 512 ? '1Table' : '0Table'].get().subarray(d.getUint32(0x1a2, true)), v = view(c); let p = 0, s = ''; while (c[p] === 1) p += 3 + v.getUint16(p + 1, true); if (c[p] !== 2) throw Error('doc');
+  const n = (v.getUint32(p + 1, true) - 4) / 12, a = p + 5, max = d.getUint32(0x4c, true);
+  for (let i = 0; i < n; i++) { const x = v.getUint32(a + i * 4, true), y = Math.min(max, v.getUint32(a + i * 4 + 4, true)), q = v.getUint32(a + (n + 1) * 4 + i * 8 + 2, true), one = q & 0x40000000, at = q & 0x3fffffff; if (y > x) s += new TextDecoder(one ? 'windows-1252' : 'utf-16le').decode(one ? u8(w, at >> 1, y - x) : u8(w, at, (y - x) * 2)); }
+  return s.replace(/\x13[^\x14\x15]*\x14?|\x15/g, '').replace(/\r(?=\x07)/g, '').replace(/\x07{2,}/g, '\n').replace(/\x07/g, ' ').replace(/[\r\x0b\x0c]/g, '\n');
+}
+// 워드나 한글 파일이 아니면 null을 돌려준다
+async function readDoc(file) {
+  const u = new Uint8Array(await file.arrayBuffer()), sig = u.length > 600 ? view(u).getUint32(0) : 0, zip = sig === 0x504b0304, name = file.name.toLowerCase();
+  if (!zip && sig !== 0xd0cf11e0) { if (/\.(docx?|hwpx?)$/.test(name)) throw Error(/^HWP Document File/.test(new TextDecoder().decode(u8(u, 0, 20))) ? '아주 오래된 한글 파일이에요. 한글에서 다시 저장해서 넣어 주세요.' : '이 파일은 열 수 없어요. 파일이 망가졌거나 다른 형식일 수 있어요.'); return null; }
+  let how, s = '', pics = [], z;
+  try {
+    z = zip ? unzip(u) : openOle(u); const N = Object.keys(z), num = x => +x.match(/\d+/)?.[0];
+    if (z['word/document.xml']) { how = '워드 파일'; s = xmlText(await z['word/document.xml'].get()); pics = N.filter(x => /^word\/media\//.test(x)); }
+    else if (N.some(x => /^Contents\/section\d+\.xml$/i.test(x))) { how = '한글 파일'; for (const x of N.filter(x => /^Contents\/section\d+\.xml$/i.test(x)).sort((a, b) => num(a) - num(b))) s += xmlText(await z[x].get()); pics = N.filter(x => /^BinData\//.test(x)); }
+    else if (z.FileHeader) {
+      how = '한글 파일'; const f = z.FileHeader.get()[36]; if (f & 2) throw Error('비밀번호가 걸린 파일은 열 수 없어요.'); if (f & 4) throw Error('배포용 한글 파일은 읽을 수 없어요. PDF로 저장해서 넣어 주세요.');
+      const un = b => f & 1 ? inflate(b) : b; for (const x of N.filter(x => /^BodyText\/Section\d+$/.test(x)).sort((a, b) => num(a) - num(b))) s += hwpText(await un(z[x].get()));
+      pics = N.filter(x => /^BinData\//.test(x)); for (const x of pics) { const g = z[x].get; z[x].get = async () => { const b = g(); return [0x89, 0xff, 0x42].includes(b[0]) ? b : un(b); }; }
+    }
+    else if (z.WordDocument) { how = '워드 파일'; s = docText(z); }
+    else throw Error(z.EncryptedPackage ? '비밀번호가 걸린 파일은 열 수 없어요.' : '워드나 한글 파일이 아니에요. PDF, 워드, 한글, 사진 파일을 넣어 주세요.');
+  } catch (e) { throw /[가-힣]/.test(e.message || '') ? e : Error('이 파일은 열 수 없어요. PDF로 저장해서 넣어 주세요.'); }
+  // ㎜, ㎍, ℃처럼 한 글자로 된 단위를 풀어 쓴다
+  const r = parseReport(s.normalize('NFKC').replace(/μ/g, 'µ')); if (found(r) >= 3) return { r, how };
+  // 글자 대신 보고서 사진이 들어 있으면 그 사진을 OCR로 읽는다
+  let best = { r, how };
+  for (const x of pics.filter(x => /\.(png|jpe?g|bmp|webp)$/i.test(x)).sort((a, b) => z[b].size - z[a].size).slice(0, 3)) {
+    try { const q = await readPic(await createImageBitmap(new Blob([await z[x].get()]))); if (found(q) > found(best.r)) best = { r: q, how: how + ' 속 사진' }; } catch { }
+  }
+  return best;
+}
 async function readFile(file) {
   const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
   if (!isPdf) {
-    let b; try { b = await createImageBitmap(file); } catch { throw Error('이 파일은 열 수 없어요. PDF, JPG, PNG 파일을 넣어 주세요.'); }
+    const q = await readDoc(file); if (q) return q;
+    let b; try { b = await createImageBitmap(file); } catch { throw Error('이 파일은 열 수 없어요. PDF, 워드, 한글, JPG, PNG 파일을 넣어 주세요.'); }
     return { r: await readPic(b), how: '사진' };
   }
   let d; const L = await pdf();
@@ -756,10 +850,10 @@ function take(i, file, sample) {
     if (me !== ticket[i]) return;
     setSt(i, '보고서를 열고 있어요', 0); onStep = p => me === ticket[i] && setSt(i, `로컬 OCR로 글자를 읽고 있어요 ${Math.round(p * 100)}%`, p);
     try {
-      const { r, how } = await readFile(file), other = how !== 'PDF' && !r._form; if (me !== ticket[i]) return;
+      const { r, how } = await readFile(file), other = isOcr(how) && !r._form; if (me !== ticket[i]) return;
       const n = found(r); if (!n) throw Error('조건을 하나도 못 찾았어요. 표로 된 보고서인지 봐 주세요.');
       REP[i] = { r, how, sample }; const c = Object.values(r).filter(x => x.state === 'check').length;
-      setSt(i, `${how === 'PDF' ? 'PDF에 든 글자에서' : '로컬 OCR로'} 항목 11개 중 ${n}개를 찾았어요.${c ? ` 확인할 값이 ${c}개 있어요.` : ''}${other ? ' 정해진 양식의 표를 못 찾았어요. 모든 값을 확인해 주세요.' : how !== 'PDF' && n - c < 6 ? ' 사진이 흐려서 잘 안 읽혔어요. 다시 찍거나 PDF로 넣어 주세요.' : ''}`);
+      setSt(i, `${isOcr(how) ? '로컬 OCR로' : how + '에 든 글자에서'} 항목 11개 중 ${n}개를 찾았어요.${c ? ` 확인할 값이 ${c}개 있어요.` : ''}${other ? ' 정해진 양식의 표를 못 찾았어요. 모든 값을 확인해 주세요.' : isOcr(how) && n - c < 6 ? ' 사진이 흐려서 잘 안 읽혔어요. 다시 찍거나 PDF로 넣어 주세요.' : ''}`);
     } catch (e) { if (me === ticket[i]) setSt(i, /[가-힣]/.test(e.message || '') ? e.message : '읽는 중에 문제가 생겼어요. 파일을 다시 넣어 주세요.', undefined, 1); }
     drawUp(); if (REP[0] && REP[1] && me === ticket[i] && !$('in').hidden) useReports(); // 두 개를 다 읽으면 바로 칸을 채워 보여 준다
   });
@@ -787,7 +881,7 @@ function drawNote() {
     d.innerHTML = (WHY[o.state] ? `<span>${WHY[o.state](o)}</span>` : '') + (o.crop ? `<img src="${o.crop}" alt="보고서 사진에서 오린 부분">` : raw ? `<span>보고서: ${h(raw.length > 44 ? raw.slice(0, 44) + '…' : raw)}</span>` : '') + (o.state === 'check' && o.v ? '<button class="sm">이 값이 맞아요</button>' : '');
     if (!d.innerHTML) return; b.append(d); const y = d.querySelector('button'); if (y) y.onclick = () => { o.state = 'ok'; drawIn(); const n = left()[0]; (n ? ROW[n[0]][n[1] + 1] : $('cmpgo')).focus({ preventScroll: !n }); };
   }));
-  const n = left().length, read = F.some(x => NOTE[x[0]].some(Boolean)); $('leg').hidden = $('howr').hidden = !read; $('howr').textContent = [0, 1].map(i => { const o = F.map(x => NOTE[x[0]][i]).find(Boolean); return o && o.how ? `${i ? '이번' : '이전'} 시험은 ${o.how === 'PDF' ? 'PDF에 든 글자를 그대로 가져왔어요.' : `로컬 OCR로 ${o.how === '사진' ? '사진' : '스캔한 PDF'}의 글자를 읽었어요.`}` : ''; }).join(' ').trim(); $('m2').textContent = read ? '읽은 값 확인' : '직접 적기'; $('fh').textContent = read ? '읽은 값이 맞는지 봐 주세요' : '두 시험의 값을 골라 주세요';
+  const n = left().length, read = F.some(x => NOTE[x[0]].some(Boolean)); $('leg').hidden = $('howr').hidden = !read; $('howr').textContent = [0, 1].map(i => { const o = F.map(x => NOTE[x[0]][i]).find(Boolean); return o && o.how ? `${i ? '이번' : '이전'} 시험은 ${isOcr(o.how) ? `로컬 OCR로 ${o.how}의 글자를 읽었어요.` : o.how + '에 든 글자를 그대로 가져왔어요.'}` : ''; }).join(' ').trim(); $('m2').textContent = read ? '읽은 값 확인' : '직접 적기'; $('fh').textContent = read ? '읽은 값이 맞는지 봐 주세요' : '두 시험의 값을 골라 주세요';
   $('fp').textContent = n ? `확인할 값이 ${n}개 남았어요. 맞으면 "이 값이 맞아요"를 누르고, 틀리면 고쳐 주세요.` : read ? '모든 값을 확인할 준비가 됐어요. 틀린 값은 바로 고칠 수 있어요.' : '누르거나 밀어서 고를 수 있어요. 모르는 칸은 비워 두세요. "기록 없음"으로 남겨 두고 비교해요.';
   $('cmpgo').textContent = n ? `확인할 값 ${n}개 보기` : '비교하기';
 }
