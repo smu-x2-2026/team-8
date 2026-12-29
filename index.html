@@ -551,12 +551,12 @@ nav [aria-current],.nav button[aria-current],.mode [aria-current]{background:#d3
  @media(max-height:510px) and (min-width:641px){body>.page>header{padding-block:calc(4px + env(safe-area-inset-top,0px)) 4px}}
 }
 @media print{#pp-head-space{display:none!important}}
-</style><style id="draft-keep">#dbar{margin:16px 0}#dbar>div,#dbox li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}#dbar>div{padding:16px 24px;border:1px solid #1d5cff;border-radius:8px;background:#f0f4ff}#dbar b,#dbox b{font-weight:600;font-size:16px;overflow-wrap:anywhere}#dbar p,#dbox p{margin:2px 0 0;color:#4a5f96;font-size:15px;line-height:1.6;overflow-wrap:anywhere}#dbar p b,#dbox p b{color:#111}#dbar>div>div,#dbox li>div{min-width:0}#dbar .btns,#dbox .btns{margin:0;gap:8px;align-items:center}#dbar .btns .sm{background:#fff}#dbox{margin:20px 0 4px;padding:20px 24px;border:1px solid #c9d8ff;border-radius:8px}#dbox h2{font-size:20px;font-weight:600;margin:0}#dbox ul{list-style:none;margin:12px 0 0;padding:0}#dbox li{padding:14px 0;border-top:1px solid #c9d8ff}#dbox li:last-child{padding-bottom:0}.dmsg{margin:10px 0 0;color:#4a5f96;font-size:14px}.dmsg:empty{display:none}#fix:not(.labon) .labbox .dmsg{display:none}@media(max-width:640px){#dbar>div,#dbox{padding:16px}#dbar>div,#dbox li{flex-direction:column;align-items:stretch}}@media print{#dbar,#dbox{display:none!important}}</style>
+</style><style id="usual-range">#usual .pp-head{margin-bottom:6px}#usual .us-say{margin:0;font-size:17px;font-weight:600;line-height:1.5;color:#111111}#usual svg{display:block;width:100%;max-width:480px;margin:8px auto 4px}#usual p.us-cap{margin:6px 0 0;font-size:13px;line-height:1.65;color:#4a5f96}</style><style id="draft-keep">#dbar{margin:16px 0}#dbar>div,#dbox li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}#dbar>div{padding:16px 24px;border:1px solid #1d5cff;border-radius:8px;background:#f0f4ff}#dbar b,#dbox b{font-weight:600;font-size:16px;overflow-wrap:anywhere}#dbar p,#dbox p{margin:2px 0 0;color:#4a5f96;font-size:15px;line-height:1.6;overflow-wrap:anywhere}#dbar p b,#dbox p b{color:#111}#dbar>div>div,#dbox li>div{min-width:0}#dbar .btns,#dbox .btns{margin:0;gap:8px;align-items:center}#dbar .btns .sm{background:#fff}#dbox{margin:20px 0 4px;padding:20px 24px;border:1px solid #c9d8ff;border-radius:8px}#dbox h2{font-size:20px;font-weight:600;margin:0}#dbox ul{list-style:none;margin:12px 0 0;padding:0}#dbox li{padding:14px 0;border-top:1px solid #c9d8ff}#dbox li:last-child{padding-bottom:0}.dmsg{margin:10px 0 0;color:#4a5f96;font-size:14px}.dmsg:empty{display:none}#fix:not(.labon) .labbox .dmsg{display:none}@media(max-width:640px){#dbar>div,#dbox{padding:16px}#dbar>div,#dbox li{flex-direction:column;align-items:stretch}}@media print{#dbar,#dbox{display:none!important}}</style>
 <style id="xp-download-style">@media screen{
 #hist .hpActions{max-width:100%;min-width:0}
 #hist .hpActions .btn{margin:0;justify-content:center}#hist .hpActions{justify-content:flex-start}#hist #hpHelp{text-align:left}
-#hist #xpDownload{background:#1d5cff;color:white;border:1px solid #1d5cff;border-radius:6px;}
-#hist #xpDownload:disabled{background:#f0f4ff;color:#4a5f96;border-color:#c9d8ff;cursor:default}
+#hist :is(#xpDownload,#wdDownload){background:#1d5cff;color:white;border:1px solid #1d5cff;border-radius:6px;}
+#hist :is(#xpDownload,#wdDownload):disabled{background:#f0f4ff;color:#4a5f96;border-color:#c9d8ff;cursor:default}
 #hist .tpair{grid-template-columns:minmax(0,1fr) 14px minmax(0,1fr);gap:5px;align-items:start}
 #hist .tpair>div{text-align:center}
 #hist .xpLabel,#hist .xpDate{display:block;line-height:1.5}
@@ -639,7 +639,7 @@ nav [aria-current],.nav button[aria-current],.mode [aria-current]{background:#d3
 <p class="dmsg"></p>
 </section>
 <section id="cmp" hidden><div class="labbox c" id="lpick"></div>
-<div class="hero"><div class="say"><h1 tabindex="-1" id="ttl" aria-live="polite"></h1><div id="result-bars"></div><p id="what"></p><span class="ex" id="ex"></span></div><div class="dif" id="dif"></div></div>
+<div class="hero"><div class="say"><h1 tabindex="-1" id="ttl" aria-live="polite"></h1><div id="result-bars"></div><div id="usual"></div><p id="what"></p><span class="ex" id="ex"></span></div><div class="dif" id="dif"></div></div>
 <div class="grid"><div class="c s12" id="w9"><h2>조건 9개 비교</h2><p>조각을 누르면 무엇이 어떻게 다른지 그림으로 보여 줘요.</p><div class="w9"><div id="wh"></div><div class="det" id="det" aria-live="polite"></div></div><details><summary>9개를 표로 보기</summary><p class="cap" style="margin-top:4px">다른 조건, 빠진 기록, 같은 조건 순서로 보여 줘요.</p><ul class="rows" id="cond"></ul></details></div>
 <div class="c s8" id="why9"><h2>왜 달라졌을까요?</h2><p>달라진 조건이 억제대 크기에 주는 영향을 자료에서 찾아 비교해 봤어요. 조건 하나만 보고 원인이라고 정할 수는 없어요.</p><div id="rs"></div></div>
 <div class="c s4" id="pmc"><h2>억제대 지름</h2><div id="pm"></div><p class="cap">억제대를 위에서 본 모습이에요. 두 원은 같은 비율로 그렸어요.</p></div>
@@ -652,7 +652,7 @@ nav [aria-current],.nav button[aria-current],.mode [aria-current]{background:#d3
 <div class="grid"><div class="c s12"><p class="lnote" id="lzone" style="margin:0 0 16px">항생제가 다르면 디스크에 넣은 양과 배지에 퍼지는 정도도 달라요. 억제대의 직경은 같은 항생제 안에서만 비교해 주세요.</p><p>표에 적힌 값은 저장 기록의 "저장하지 않은 값"에 최근 5개까지만 남아요. 오래 두려면 PDF로 받아 두세요.</p><div class="btns" style="margin-top:16px"><button class="btn" id="lprint">비교 결과 PDF로 받기</button></div></div></div>
 </div>
 </section>
-<section id="hist" hidden><div class="top"><div><h1 tabindex="-1">저장한 비교 기록</h1><p><span id="hn"></span>이 기기의 이 브라우저에만 남아요. 다른 기기에서는 보이지 않고, 브라우저 기록을 지우면 함께 지워질 수 있어요.</p></div><div class="hpActions"><button type="button" class="btn" id="xpDownload" disabled>엑셀 다운로드</button><button type="button" class="btn" id="hpPrint" disabled aria-describedby="hpHelp">PDF 저장 · 인쇄</button><button class="sm" id="hx">전체 CSV</button><span id="hpHelp"></span></div></div><div id="dbox" hidden></div><div class="mode" role="group" aria-label="저장 기록 보기 방법"><button id="hv0" aria-current="true">기록 목록</button><button id="hv1">날짜별로 모아 보기</button></div><div id="hTools" hidden><input type="search" id="hFind" placeholder="기록명, 날짜, 조건, 메모 검색" aria-label="저장한 기록 검색"><button type="button" data-hf="all" aria-pressed="true">전체</button><button type="button" data-hf="diff" aria-pressed="false">달라진 조건</button><button type="button" data-hf="miss" aria-pressed="false">빠진 기록</button><output id="hMatches" aria-live="polite"></output><p id="hEmpty" hidden>맞는 기록이 없어요. 검색어를 지우거나 전체를 선택해 보세요.</p></div><ul class="hl" id="hl"></ul><div id="tr" hidden></div></section><section id="report" class="report" hidden></section></main></div>
+<section id="hist" hidden><div class="top"><div><h1 tabindex="-1">저장한 비교 기록</h1><p><span id="hn"></span>이 기기의 이 브라우저에만 남아요. 다른 기기에서는 보이지 않고, 브라우저 기록을 지우면 함께 지워질 수 있어요.</p></div><div class="hpActions"><button type="button" class="btn" id="xpDownload" disabled>엑셀 다운로드</button><button type="button" class="btn" id="wdDownload" disabled>워드 다운로드</button><button type="button" class="btn" id="hpPrint" disabled aria-describedby="hpHelp">PDF 저장 · 인쇄</button><button class="sm" id="hx">전체 CSV</button><span id="hpHelp"></span></div></div><div id="dbox" hidden></div><div class="mode" role="group" aria-label="저장 기록 보기 방법"><button id="hv0" aria-current="true">기록 목록</button><button id="hv1">날짜별로 모아 보기</button></div><div id="hTools" hidden><input type="search" id="hFind" placeholder="기록명, 날짜, 조건, 메모 검색" aria-label="저장한 기록 검색"><button type="button" data-hf="all" aria-pressed="true">전체</button><button type="button" data-hf="diff" aria-pressed="false">달라진 조건</button><button type="button" data-hf="miss" aria-pressed="false">빠진 기록</button><output id="hMatches" aria-live="polite"></output><p id="hEmpty" hidden>맞는 기록이 없어요. 검색어를 지우거나 전체를 선택해 보세요.</p></div><ul class="hl" id="hl"></ul><div id="tr" hidden></div></section><section id="report" class="report" hidden></section></main></div>
 <!-- 글꼴: Pretendard 1.3.9 (SIL Open Font License 1.1). 인터넷 없이도 나오게 파일 안에 넣었다 -->
 <style id="b-font">/*
 Copyright (c) 2021, Kil Hyung-jin (https://github.com/orioncactus/pretendard),
@@ -850,7 +850,7 @@ function drawCmp(){const a=num('mm',0),b=num('mm',1),ok=a>0&&b>0,d=gap(a,b),D=re
  $('ttl').innerHTML=!ok?'두 지름을 숫자로<br>적어 주세요':d?`이번 억제대가<br>${Math.abs(d)}mm 더 ${d>0?'커요':'작아요'}`:'두 억제대의<br>크기가 같아요';
  $('what').innerHTML=['drug','strain'].map(k=>`${nm(k)}: ${st(k)==='s'?h(val(k,0)):say(k)}`).join('<br>');
  $('ex').hidden=from==='own';$('ex').textContent=from==='sample'?'[예시] 지어낸 시험 값이에요':'[예시] 값을 고쳐서 비교한 결과예요';
- $('result-bars').innerHTML=resultBars(a,b);refreshConditions();
+ $('result-bars').innerHTML=resultBars(a,b);drawUsual();refreshConditions();
  if(!pick)pick=D[0]||M[0]||S[0];choose(pick);drawPair();drawCond();drawSave();$('memo').value=MEMO[0];
  $('rs').innerHTML=(D.length?D.map(k=>`<div class="why1"><h3>${head(k)}</h3><p>${K9[k][0]}${src(k)}</p><span class="fit">${ok&&d?FIT[fit(k)]:'지름 차이가 없어서 비교할 수 없어요'}</span><p>${K9[k][3]}</p></div>`).join(''):`<div class="why1"><h3>기록된 조건은 모두 같아요</h3><p>${M.length?'빠진 기록에 까닭이 있을 수 있어요. 아래 기록부터 찾아 보세요.':'여기 없는 다른 조건이 달랐을 수 있어요.'}</p></div>`)+(M.length?`<div class="why1"><h3>기록이 없어서 아직 알 수 없는 것</h3><ul class="mis" style="margin-top:10px">${M.map(k=>`<li><span><b>${nm(k)}</b> ${say(k)}</span><button class="sm" data-k="${k}" aria-label="${nm(k)} 적으러 가기">적으러 가기</button></li>`).join('')}</ul></div>`:'');
  $('rs').querySelectorAll('button').forEach(b=>b.onclick=()=>toCell(b.dataset.k))}
@@ -1468,7 +1468,48 @@ function xlsxZip(files){
  const tail=Uint8Array.from([80,75,5,6,0,0,0,0,...count,...count,...uint(sz),...uint(pos),0,0]);
  return new Blob([...parts,...directory,tail],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
 }
-function exportComparison(id){
+// ---- 워드로 받기. 엑셀 양식(칸, 글, 선, 크기)을 읽어 같은 모양의 표로 옮긴다. 기록 하나가 한 쪽이다
+function docxFiles(records){
+ const files=xlsxFiles(records),Z=.85,read=s=>new DOMParser().parseFromString(s,'application/xml'),all=(n,t)=>[...n.getElementsByTagNameNS('*',t)],kid=(n,t)=>n&&[...n.children].find(x=>x.localName===t);
+ const xml=s=>String(s).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+ const css=read(files['xl/styles.xml']),fonts=all(all(css,'fonts')[0],'font').map(f=>+kid(f,'sz').getAttribute('val')),lines=all(all(css,'borders')[0],'border'),xfs=[...all(css,'cellXfs')[0].children];
+ const look=s=>{const x=xfs[s],b=lines[+x.getAttribute('borderId')],e=k=>kid(b,k)?.getAttribute('style')||'';return{z:fonts[+x.getAttribute('fontId')],fmt:x.getAttribute('numFmtId'),al:kid(x,'alignment')?.getAttribute('horizontal')||'left',left:e('left'),right:e('right'),top:e('top'),bottom:e('bottom')}};
+ const run=(s,z)=>'<w:r><w:rPr><w:rFonts w:ascii="Pretendard" w:hAnsi="Pretendard" w:eastAsia="Pretendard" w:cs="Pretendard"/><w:color w:val="000000"/><w:sz w:val="'+Math.round(z*Z*2)+'"/><w:szCs w:val="'+Math.round(z*Z*2)+'"/></w:rPr>'+String(s).split('\n').map(x=>'<w:t xml:space="preserve">'+xml(x)+'</w:t>').join('<w:br/>')+'</w:r>';
+ const tiny=brk=>'<w:p><w:pPr>'+(brk?'<w:pageBreakBefore/>':'')+'<w:spacing w:before="0" w:after="0" w:line="20" w:lineRule="exact"/><w:rPr><w:sz w:val="2"/></w:rPr></w:pPr></w:p>';
+ const colN=s=>s.charCodeAt(0)-65; // 양식은 A~G만 쓴다
+ const page=n=>{
+  const sh=read(files['xl/worksheets/sheet'+(n+1)+'.xml']),wide=all(sh,'col').slice(1,6).map(c=>+c.getAttribute('width')),sumW=wide.reduce((a,b)=>a+b),W=wide.map(w=>Math.round(w/sumW*10370));
+  const spans=all(sh,'mergeCell').map(m=>{const[a,b]=m.getAttribute('ref').split(':');return{c0:colN(a),c1:colN(b),r0:+a.slice(1),r1:+b.slice(1)}});
+  const value=(c,k)=>{
+   const rich=all(c,'r');if(rich.length)return rich.map(r=>run(all(r,'t')[0].textContent,+all(r,'sz')[0].getAttribute('val'))).join('');
+   let s=all(c,'t')[0]?.textContent??kid(c,'v')?.textContent??'';
+   if(s!==''&&c.getAttribute('t')==='n'){if(k.fmt==='200')s=isoFull(new Date((+s-25569)*864e5).toISOString().slice(0,10));else if(k.fmt==='201'&&Number.isInteger(+s))s=(+s).toFixed(1)}
+   return s===''?'':run(s,k.z);
+  };
+  const rows=all(sh,'row').filter(r=>+r.getAttribute('r')>1&&+r.getAttribute('r')<24).map(r=>{
+   const y=+r.getAttribute('r'),cs=Object.fromEntries([...r.children].map(c=>[colN(c.getAttribute('r')),c])),blank=!all(r,'v').length&&!all(r,'t').length&&!spans.some(m=>y>=m.r0&&y<=m.r1);let out='';
+   for(let i=1;i<=5;i++){
+    const m=spans.find(m=>y>=m.r0&&y<=m.r1&&i===m.c0),end=m?m.c1:i,k=look(+(cs[i]?.getAttribute('s')||0)),k2=look(+(cs[end]?.getAttribute('s')||0));
+    const edge=(t,v)=>v?'<w:'+t+' w:val="single" w:sz="'+(v==='medium'?12:4)+'" w:space="0" w:color="111111"/>':'<w:'+t+' w:val="nil"/>';
+    const up=m&&y>m.r0,down=m&&y<m.r1,txt=up||!cs[i]?'':value(cs[i],k);
+    out+='<w:tc><w:tcPr><w:tcW w:w="'+W.slice(i-1,end).reduce((a,b)=>a+b)+'" w:type="dxa"/>'+(end>i?'<w:gridSpan w:val="'+(end-i+1)+'"/>':'')+(m&&m.r1>m.r0?'<w:vMerge'+(up?'':' w:val="restart"')+'/>':'')+
+     '<w:tcBorders>'+edge('top',up?'':k.top)+edge('left',k.left)+edge('bottom',down?'':k.bottom)+edge('right',k2.right)+'</w:tcBorders><w:vAlign w:val="center"/></w:tcPr>'+
+     (blank?tiny():'<w:p><w:pPr><w:spacing w:before="0" w:after="0"/><w:jc w:val="'+k.al+'"/></w:pPr>'+txt+'</w:p>')+'</w:tc>';
+    i=end;
+   }
+   return '<w:tr><w:trPr><w:cantSplit/><w:trHeight w:val="'+Math.round((y===21?55:+r.getAttribute('ht'))*Z*20)+'" w:hRule="atLeast"/><w:jc w:val="center"/></w:trPr>'+out+'</w:tr>';
+  }).join('');
+  return tiny(n>0)+'<w:tbl><w:tblPr><w:tblW w:w="'+W.reduce((a,b)=>a+b)+'" w:type="dxa"/><w:jc w:val="center"/><w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="50" w:type="dxa"/><w:right w:w="50" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>'+W.map(w=>'<w:gridCol w:w="'+w+'"/>').join('')+'</w:tblGrid>'+rows+'</w:tbl>';
+ };
+ const head='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',NS='http://schemas.openxmlformats.org/',W='xmlns:w="'+NS+'wordprocessingml/2006/main"',CT='application/vnd.openxmlformats-officedocument.wordprocessingml.';
+ return {'[Content_Types].xml':head+'<Types xmlns="'+NS+'package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="'+CT+'document.main+xml"/><Override PartName="/word/fontTable.xml" ContentType="'+CT+'fontTable+xml"/></Types>',
+  '_rels/.rels':head+'<Relationships xmlns="'+NS+'package/2006/relationships"><Relationship Id="rId1" Type="'+NS+'officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>',
+  'word/_rels/document.xml.rels':head+'<Relationships xmlns="'+NS+'package/2006/relationships"><Relationship Id="rId1" Type="'+NS+'officeDocument/2006/relationships/fontTable" Target="fontTable.xml"/></Relationships>',
+  // 프리텐다드가 없는 컴퓨터에서는 맑은 고딕으로 보인다
+  'word/fontTable.xml':head+'<w:fonts '+W+'><w:font w:name="Pretendard"><w:altName w:val="맑은 고딕"/><w:charset w:val="81"/><w:family w:val="swiss"/><w:pitch w:val="variable"/></w:font></w:fonts>',
+  'word/document.xml':head+'<w:document '+W+'><w:body>'+records.map((_,n)=>page(n)).join('')+tiny()+'<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="720" w:right="720" w:bottom="576" w:left="720" w:header="216" w:footer="216" w:gutter="0"/></w:sectPr></w:body></w:document>'};
+}
+function exportComparison(id,word){
  let records=[];
  if(!$('tr').hidden){
   const group=trSet(),a=group[TB],b=group[TS];
@@ -1482,11 +1523,12 @@ function exportComparison(id){
  }
  if(!records.length){$('hpHelp').textContent='비교할 기록을 먼저 선택해 주세요.';return}
  const link=document.createElement('a');
- link.href=URL.createObjectURL(xlsxZip(xlsxFiles(records)));
- link.download='Pinpoint_시험결과비교표.xlsx';document.body.append(link);link.click();link.remove();
+ link.href=URL.createObjectURL(word?new Blob([xlsxZip(docxFiles(records))],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}):xlsxZip(xlsxFiles(records)));
+ link.download='Pinpoint_시험결과비교표.'+(word?'docx':'xlsx');document.body.append(link);link.click();link.remove();
  setTimeout(()=>URL.revokeObjectURL(link.href),30000);
 }
 $('xpDownload').onclick=()=>exportComparison();
+$('wdDownload').onclick=()=>exportComparison(null,1);
 
 function historyPrintState(){
  const dates=!$('tr').hidden;
@@ -1494,8 +1536,9 @@ function historyPrintState(){
  $('hpPrint').disabled=!count;
  $('xpDownload').disabled=!count||(dates&&!$('tbase'));
  $('xpDownload').textContent=dates?'엑셀 다운로드':count?'엑셀 다운로드 ('+count+'개)':'엑셀 다운로드';
+ $('wdDownload').disabled=$('xpDownload').disabled;$('wdDownload').textContent=$('xpDownload').textContent.replace('엑셀','워드');
  $('hpPrint').textContent=(count?(dates?'날짜별 비교':count+'개 기록')+' ':'')+'PDF 저장 · 인쇄';
- $('hpHelp').textContent=count?(dates?($('tbase')?'선택한 두 실험을 엑셀 비교표로 저장할 수 있어요.':'두 번째 이후 날짜를 선택하면 엑셀로 저장할 수 있어요.'):'목록에 보이는 기록을 엑셀 파일 하나에 시트별로 저장해요.'):'출력할 기록이 없어요.';
+ $('hpHelp').textContent=count?(dates?($('tbase')?'선택한 두 실험을 엑셀이나 워드 비교표로 저장할 수 있어요.':'두 번째 이후 날짜를 선택하면 엑셀이나 워드로 저장할 수 있어요.'):'목록에 보이는 기록을 파일 하나에 저장해요. 엑셀은 시트별로, 워드는 쪽별로 나눠요.'):'출력할 기록이 없어요.';
 }
 new MutationObserver(historyPrintState).observe($('tr'),{childList:true,attributes:true,attributeFilter:['hidden']});
 function historyPaper(){
@@ -1567,7 +1610,7 @@ function drawHis() {
   const A = hisGet(); $('hx').hidden = !A.length; $('hn').textContent = A.length ? `기록 ${A.length}개가 있어요. ` : '';
   $('hl').innerHTML = A.length ? A.map(r => {
     const s = sum(r), m = h(memoOf(r)).replace(/\n/g, '<br>');
-    return `<li class="c" data-id="${h(r.id)}"><div class="hhd"><div><h2>${h(r.name)}</h2><p class="soft">${stamp(r.at)}에 저장${r.from === 'own' ? '' : ' [예시]'}</p></div><div class="btns">${ask === r.id ? '<p role="alert"><b>이 기록을 지울까요? 지우면 되돌릴 수 없어요.</b></p><button class="sm" data-a="del">지우기</button><button class="sm" data-a="no">그대로 두기</button>' : '<button class="btn g" data-a="open">다시 열기</button><button class="sm" data-a="xlsx">엑셀 다운로드</button><button class="sm" data-a="pdf">PDF 보고서로 받기</button><button class="sm" data-a="ask">지우기</button>'}</div></div>
+    return `<li class="c" data-id="${h(r.id)}"><div class="hhd"><div><h2>${h(r.name)}</h2><p class="soft">${stamp(r.at)}에 저장${r.from === 'own' ? '' : ' [예시]'}</p></div><div class="btns">${ask === r.id ? '<p role="alert"><b>이 기록을 지울까요? 지우면 되돌릴 수 없어요.</b></p><button class="sm" data-a="del">지우기</button><button class="sm" data-a="no">그대로 두기</button>' : '<button class="btn g" data-a="open">다시 열기</button><button class="sm" data-a="xlsx">엑셀 다운로드</button><button class="sm" data-a="docx">워드 다운로드</button><button class="sm" data-a="pdf">PDF 보고서로 받기</button><button class="sm" data-a="ask">지우기</button>'}</div></div>
 <div class="hbody"><div class="hmm">${pairMm(dateCaption('기준 날짜',dOf(r.v.date[0],r.at)), s.a, dateCaption('비교 날짜',dOf(r.v.date[1],r.at)), s.b)}<p class="tsay">${s.ok ? sayD(s.d) : '지름을 비교할 수 없어요'}</p></div>
 <dl><div><dt>달라진 조건 ${s.diff.length}개</dt><dd>${s.diff.map(x => `<span class="hchip">${x}</span>`).join('') || '없음'}</dd></div><div><dt>빠진 기록 ${s.miss.length}개</dt><dd>${s.miss.map(x => `<span class="hchip m">${x}</span>`).join('') || '없음'}</dd></div><div><dt>내 판단 메모</dt><dd>${m || '<span class="soft">아직 적지 않았어요</span>'}</dd></div></dl></div></li>`;
   }).join('') : '<li class="c"><h2>아직 저장한 기록이 없어요</h2><p>비교 화면에서 "저장하기"를 누르면 여기에 쌓여요.</p><div class="btns"><button class="btn" data-a="in">보고서 넣기</button></div></li>';
@@ -1577,6 +1620,7 @@ $('hl').onclick = e => {
   const b = e.target.closest('button'); if (!b) return; const id = b.closest('li.c').dataset.id, a = b.dataset.a;
   if (a === 'in') return go('in', 1);
   if (a === 'xlsx') return exportComparison(id);
+  if (a === 'docx') return exportComparison(id, 1);
   if (a === 'pdf') { const r = hisGet().find(x => x.id === id); return r ? printRec(r) : drawHis(); }
   if (a === 'open') {
     const r = hisGet().find(x => x.id === id); if (!r) return drawHis();
@@ -1612,6 +1656,26 @@ function testsOf(A) {
     else T.push({ mm, v, ex: r.from !== 'own' });
   }
   return { T: T.sort((a, b) => a.v.date < b.v.date ? -1 : a.v.date > b.v.date ? 1 : 0), skip };
+}
+// ---- 평소 범위. 이번 시험보다 앞선 날짜에 같은 후보 물질과 균주로 한 시험의 가장 작은 값부터 가장 큰 값까지
+const USMIN = 3; // 앞선 시험이 이보다 적으면 범위를 말하지 않는다
+function usual() {
+  const mm = num('mm', 1), drug = val('drug', 1), strain = val('strain', 1); if (!(mm > 0) || !val('date', 1) || !drug || !strain) return { need: true };
+  // 손대지 않은 예시는 예시 시험끼리 견준다. 내 기록만 있는 비교에는 예시를 넣지 않는다
+  const now = { id: 'now', at: Date.now(), v: JSON.parse(JSON.stringify(V)), memo: [], from: 'own' }, sample = from === 'sample';
+  const all = sample ? TEXA : testsOf([now, ...hisGet().filter(r => from !== 'own' || r.from === 'own')]).T, day = dOf(val('date', 1), Date.now());
+  const P = all.filter(t => t.v.date < day && nk('drug', t.v.drug) === key('drug', 1) && nk('strain', t.v.strain) === key('strain', 1)), X = P.map(t => t.mm);
+  const cur = { v: Object.fromEntries(F.map(([k]) => [k, val(k, 1)])) };
+  return { mm, P, lo: Math.min(...X), hi: Math.max(...X), n: P.length, odd: P.filter(t => two(t, cur, () => by('d')).length).length, ex: sample || P.some(t => t.ex) };
+}
+function drawUsual() {
+  const u = usual(), box = (tag, body) => `<div class="pp-result"><div class="pp-head"><strong>평소 범위</strong>${tag ? `<span>${tag}</span>` : ''}</div>${body}</div>`;
+  if (u.need) return $('usual').innerHTML = box('', '<p class="us-cap">이번 시험의 날짜, 억제대 지름, 후보 물질, 균주를 적으면 앞선 시험과 비교해요.</p>');
+  if (u.n < USMIN) return $('usual').innerHTML = box('', `<p class="us-cap">같은 후보 물질과 균주로 한 앞선 시험이 ${USMIN}번 이상 있어야 볼 수 있어요. 지금은 ${u.n}번 있어요. 비교를 저장하면 쌓여요.</p>`);
+  const { mm, lo, hi, n } = u, g = mm < lo ? gap(lo, mm) : mm > hi ? gap(hi, mm) : 0, say = g ? `이번 값은 평소 범위보다 ${Math.abs(g)}mm 더 ${g < 0 ? '작아요' : '커요'}` : '이번 값은 평소 범위 안에 있어요';
+  const a = Math.min(lo, mm), b = Math.max(hi, mm), pd = Math.max(1, (b - a) * .15), x = v => +(30 + (v - a + pd) / (b - a + 2 * pd) * 340).toFixed(1), mid = Math.min(310, Math.max(90, (x(lo) + x(hi)) / 2)), rg = lo === hi ? `${lo}mm` : `${lo}~${hi}mm`;
+  const tx = (X, y, s, w) => `<text x="${X}" y="${y}" text-anchor="middle" font-size="15" font-weight="${w}" fill="#111111">${s}</text>`;
+  $('usual').innerHTML = box('', `<p class="us-say">${say}</p><svg viewBox="0 0 400 112" role="img" aria-label="앞선 시험 ${n}번의 범위 ${rg}, 이번 ${mm}mm">${tx(mid, 18, '평소 ' + rg, 400)}<rect x="${x(lo) - 9}" y="32" width="${(x(hi) - x(lo) + 18).toFixed(1)}" height="36" rx="6" fill="#7aa2ff"/><path d="M14 50H386" stroke="#7aa2ff" stroke-width="2"/>${u.P.map(t => `<circle cx="${x(t.mm)}" cy="50" r="6" fill="#fff" stroke="#111111" stroke-width="2"/>`).join('')}<path d="M${x(mm)} 50V86" stroke="#111111" stroke-width="2"/><circle cx="${x(mm)}" cy="50" r="${u.P.some(t => t.mm === mm) ? 3.5 : 7}" fill="#111111"/>${tx(Math.min(350, Math.max(50, x(mm))), 104, '이번 ' + mm + 'mm', 700)}</svg><p class="us-cap">하늘색 칸은 앞선 시험 ${n}번에서 나온 가장 작은 값부터 가장 큰 값까지예요. 흰 점은 앞선 시험, 검은 점은 이번 시험이에요. 값이 같으면 점이 겹쳐요.${u.odd ? ` 앞선 시험 중 ${u.odd}번은 이번과 다른 조건이 있어요.` : ''} 정상 범위라는 뜻은 아니에요.${u.ex ? ' [예시] 값이 들어 있어요.' : ''}</p>`);
 }
 const two = (a, b, f) => withV({ v: Object.fromEntries(F.map(([k]) => [k, [a.v[k], b.v[k]]])) }, f);
 const TEXA = [['2026-10-13', '31.5', '4.0', 'MH-21', '가로와 세로의 평균', '35°C, 18시간'], ['2026-10-27', '32', '4.0', 'MH-21', '가로와 세로의 평균', '35°C, 18시간'], ['2026-11-10', '29.5', '4.5', 'MH-22', '가로와 세로의 평균', '35°C, 18시간'], ['2026-11-24', '31.5', '4.0', 'MH-24', '가로와 세로의 평균', '35°C, 18시간'], ['2026-12-08', '32', '4.0', 'MH-24', '가로와 세로의 평균', '35°C, 18시간'], ['2026-12-22', '28.5', '4.8', 'MH-27', '가로와 세로의 평균', '35°C, 18시간']]
