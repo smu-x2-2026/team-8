@@ -555,8 +555,8 @@ nav [aria-current],.nav button[aria-current],.mode [aria-current]{background:#d3
 <style id="xp-download-style">@media screen{
 #hist .hpActions{max-width:100%;min-width:0}
 #hist .hpActions .btn{margin:0;justify-content:center}#hist .hpActions{justify-content:flex-start}#hist #hpHelp{text-align:left}
-#hist #xpDownload{background:#1d5cff;color:white;border:1px solid #1d5cff;border-radius:6px;}
-#hist #xpDownload:disabled{background:#f0f4ff;color:#4a5f96;border-color:#c9d8ff;cursor:default}
+#hist :is(#xpDownload,#wdDownload){background:#1d5cff;color:white;border:1px solid #1d5cff;border-radius:6px;}
+#hist :is(#xpDownload,#wdDownload):disabled{background:#f0f4ff;color:#4a5f96;border-color:#c9d8ff;cursor:default}
 #hist .tpair{grid-template-columns:minmax(0,1fr) 14px minmax(0,1fr);gap:5px;align-items:start}
 #hist .tpair>div{text-align:center}
 #hist .xpLabel,#hist .xpDate{display:block;line-height:1.5}
@@ -652,7 +652,7 @@ nav [aria-current],.nav button[aria-current],.mode [aria-current]{background:#d3
 <div class="grid"><div class="c s12"><p class="lnote" id="lzone" style="margin:0 0 16px">항생제가 다르면 디스크에 넣은 양과 배지에 퍼지는 정도도 달라요. 억제대의 직경은 같은 항생제 안에서만 비교해 주세요.</p><p>표에 적힌 값은 저장 기록의 "저장하지 않은 값"에 최근 5개까지만 남아요. 오래 두려면 PDF로 받아 두세요.</p><div class="btns" style="margin-top:16px"><button class="btn" id="lprint">비교 결과 PDF로 받기</button></div></div></div>
 </div>
 </section>
-<section id="hist" hidden><div class="top"><div><h1 tabindex="-1">저장한 비교 기록</h1><p><span id="hn"></span>이 기기의 이 브라우저에만 남아요. 다른 기기에서는 보이지 않고, 브라우저 기록을 지우면 함께 지워질 수 있어요.</p></div><div class="hpActions"><button type="button" class="btn" id="xpDownload" disabled>엑셀 다운로드</button><button type="button" class="btn" id="hpPrint" disabled aria-describedby="hpHelp">PDF 저장 · 인쇄</button><button class="sm" id="hx">전체 CSV</button><span id="hpHelp"></span></div></div><div id="dbox" hidden></div><div class="mode" role="group" aria-label="저장 기록 보기 방법"><button id="hv0" aria-current="true">기록 목록</button><button id="hv1">날짜별로 모아 보기</button></div><div id="hTools" hidden><input type="search" id="hFind" placeholder="기록명, 날짜, 조건, 메모 검색" aria-label="저장한 기록 검색"><button type="button" data-hf="all" aria-pressed="true">전체</button><button type="button" data-hf="diff" aria-pressed="false">달라진 조건</button><button type="button" data-hf="miss" aria-pressed="false">빠진 기록</button><output id="hMatches" aria-live="polite"></output><p id="hEmpty" hidden>맞는 기록이 없어요. 검색어를 지우거나 전체를 선택해 보세요.</p></div><ul class="hl" id="hl"></ul><div id="tr" hidden></div></section><section id="report" class="report" hidden></section></main></div>
+<section id="hist" hidden><div class="top"><div><h1 tabindex="-1">저장한 비교 기록</h1><p><span id="hn"></span>이 기기의 이 브라우저에만 남아요. 다른 기기에서는 보이지 않고, 브라우저 기록을 지우면 함께 지워질 수 있어요.</p></div><div class="hpActions"><button type="button" class="btn" id="xpDownload" disabled>엑셀 다운로드</button><button type="button" class="btn" id="wdDownload" disabled>워드 다운로드</button><button type="button" class="btn" id="hpPrint" disabled aria-describedby="hpHelp">PDF 저장 · 인쇄</button><button class="sm" id="hx">전체 CSV</button><span id="hpHelp"></span></div></div><div id="dbox" hidden></div><div class="mode" role="group" aria-label="저장 기록 보기 방법"><button id="hv0" aria-current="true">기록 목록</button><button id="hv1">날짜별로 모아 보기</button></div><div id="hTools" hidden><input type="search" id="hFind" placeholder="기록명, 날짜, 조건, 메모 검색" aria-label="저장한 기록 검색"><button type="button" data-hf="all" aria-pressed="true">전체</button><button type="button" data-hf="diff" aria-pressed="false">달라진 조건</button><button type="button" data-hf="miss" aria-pressed="false">빠진 기록</button><output id="hMatches" aria-live="polite"></output><p id="hEmpty" hidden>맞는 기록이 없어요. 검색어를 지우거나 전체를 선택해 보세요.</p></div><ul class="hl" id="hl"></ul><div id="tr" hidden></div></section><section id="report" class="report" hidden></section></main></div>
 <!-- 글꼴: Pretendard 1.3.9 (SIL Open Font License 1.1). 인터넷 없이도 나오게 파일 안에 넣었다 -->
 <style id="b-font">/*
 Copyright (c) 2021, Kil Hyung-jin (https://github.com/orioncactus/pretendard),
@@ -1468,7 +1468,48 @@ function xlsxZip(files){
  const tail=Uint8Array.from([80,75,5,6,0,0,0,0,...count,...count,...uint(sz),...uint(pos),0,0]);
  return new Blob([...parts,...directory,tail],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
 }
-function exportComparison(id){
+// ---- 워드로 받기. 엑셀 양식(칸, 글, 선, 크기)을 읽어 같은 모양의 표로 옮긴다. 기록 하나가 한 쪽이다
+function docxFiles(records){
+ const files=xlsxFiles(records),Z=.85,read=s=>new DOMParser().parseFromString(s,'application/xml'),all=(n,t)=>[...n.getElementsByTagNameNS('*',t)],kid=(n,t)=>n&&[...n.children].find(x=>x.localName===t);
+ const xml=s=>String(s).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+ const css=read(files['xl/styles.xml']),fonts=all(all(css,'fonts')[0],'font').map(f=>+kid(f,'sz').getAttribute('val')),lines=all(all(css,'borders')[0],'border'),xfs=[...all(css,'cellXfs')[0].children];
+ const look=s=>{const x=xfs[s],b=lines[+x.getAttribute('borderId')],e=k=>kid(b,k)?.getAttribute('style')||'';return{z:fonts[+x.getAttribute('fontId')],fmt:x.getAttribute('numFmtId'),al:kid(x,'alignment')?.getAttribute('horizontal')||'left',left:e('left'),right:e('right'),top:e('top'),bottom:e('bottom')}};
+ const run=(s,z)=>'<w:r><w:rPr><w:rFonts w:ascii="Pretendard" w:hAnsi="Pretendard" w:eastAsia="Pretendard" w:cs="Pretendard"/><w:color w:val="000000"/><w:sz w:val="'+Math.round(z*Z*2)+'"/><w:szCs w:val="'+Math.round(z*Z*2)+'"/></w:rPr>'+String(s).split('\n').map(x=>'<w:t xml:space="preserve">'+xml(x)+'</w:t>').join('<w:br/>')+'</w:r>';
+ const tiny=brk=>'<w:p><w:pPr>'+(brk?'<w:pageBreakBefore/>':'')+'<w:spacing w:before="0" w:after="0" w:line="20" w:lineRule="exact"/><w:rPr><w:sz w:val="2"/></w:rPr></w:pPr></w:p>';
+ const colN=s=>s.charCodeAt(0)-65; // 양식은 A~G만 쓴다
+ const page=n=>{
+  const sh=read(files['xl/worksheets/sheet'+(n+1)+'.xml']),wide=all(sh,'col').slice(1,6).map(c=>+c.getAttribute('width')),sumW=wide.reduce((a,b)=>a+b),W=wide.map(w=>Math.round(w/sumW*10370));
+  const spans=all(sh,'mergeCell').map(m=>{const[a,b]=m.getAttribute('ref').split(':');return{c0:colN(a),c1:colN(b),r0:+a.slice(1),r1:+b.slice(1)}});
+  const value=(c,k)=>{
+   const rich=all(c,'r');if(rich.length)return rich.map(r=>run(all(r,'t')[0].textContent,+all(r,'sz')[0].getAttribute('val'))).join('');
+   let s=all(c,'t')[0]?.textContent??kid(c,'v')?.textContent??'';
+   if(s!==''&&c.getAttribute('t')==='n'){if(k.fmt==='200')s=isoFull(new Date((+s-25569)*864e5).toISOString().slice(0,10));else if(k.fmt==='201'&&Number.isInteger(+s))s=(+s).toFixed(1)}
+   return s===''?'':run(s,k.z);
+  };
+  const rows=all(sh,'row').filter(r=>+r.getAttribute('r')>1&&+r.getAttribute('r')<24).map(r=>{
+   const y=+r.getAttribute('r'),cs=Object.fromEntries([...r.children].map(c=>[colN(c.getAttribute('r')),c])),blank=!all(r,'v').length&&!all(r,'t').length&&!spans.some(m=>y>=m.r0&&y<=m.r1);let out='';
+   for(let i=1;i<=5;i++){
+    const m=spans.find(m=>y>=m.r0&&y<=m.r1&&i===m.c0),end=m?m.c1:i,k=look(+(cs[i]?.getAttribute('s')||0)),k2=look(+(cs[end]?.getAttribute('s')||0));
+    const edge=(t,v)=>v?'<w:'+t+' w:val="single" w:sz="'+(v==='medium'?12:4)+'" w:space="0" w:color="111111"/>':'<w:'+t+' w:val="nil"/>';
+    const up=m&&y>m.r0,down=m&&y<m.r1,txt=up||!cs[i]?'':value(cs[i],k);
+    out+='<w:tc><w:tcPr><w:tcW w:w="'+W.slice(i-1,end).reduce((a,b)=>a+b)+'" w:type="dxa"/>'+(end>i?'<w:gridSpan w:val="'+(end-i+1)+'"/>':'')+(m&&m.r1>m.r0?'<w:vMerge'+(up?'':' w:val="restart"')+'/>':'')+
+     '<w:tcBorders>'+edge('top',up?'':k.top)+edge('left',k.left)+edge('bottom',down?'':k.bottom)+edge('right',k2.right)+'</w:tcBorders><w:vAlign w:val="center"/></w:tcPr>'+
+     (blank?tiny():'<w:p><w:pPr><w:spacing w:before="0" w:after="0"/><w:jc w:val="'+k.al+'"/></w:pPr>'+txt+'</w:p>')+'</w:tc>';
+    i=end;
+   }
+   return '<w:tr><w:trPr><w:cantSplit/><w:trHeight w:val="'+Math.round((y===21?55:+r.getAttribute('ht'))*Z*20)+'" w:hRule="atLeast"/><w:jc w:val="center"/></w:trPr>'+out+'</w:tr>';
+  }).join('');
+  return tiny(n>0)+'<w:tbl><w:tblPr><w:tblW w:w="'+W.reduce((a,b)=>a+b)+'" w:type="dxa"/><w:jc w:val="center"/><w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="50" w:type="dxa"/><w:right w:w="50" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>'+W.map(w=>'<w:gridCol w:w="'+w+'"/>').join('')+'</w:tblGrid>'+rows+'</w:tbl>';
+ };
+ const head='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',NS='http://schemas.openxmlformats.org/',W='xmlns:w="'+NS+'wordprocessingml/2006/main"',CT='application/vnd.openxmlformats-officedocument.wordprocessingml.';
+ return {'[Content_Types].xml':head+'<Types xmlns="'+NS+'package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="'+CT+'document.main+xml"/><Override PartName="/word/fontTable.xml" ContentType="'+CT+'fontTable+xml"/></Types>',
+  '_rels/.rels':head+'<Relationships xmlns="'+NS+'package/2006/relationships"><Relationship Id="rId1" Type="'+NS+'officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>',
+  'word/_rels/document.xml.rels':head+'<Relationships xmlns="'+NS+'package/2006/relationships"><Relationship Id="rId1" Type="'+NS+'officeDocument/2006/relationships/fontTable" Target="fontTable.xml"/></Relationships>',
+  // 프리텐다드가 없는 컴퓨터에서는 맑은 고딕으로 보인다
+  'word/fontTable.xml':head+'<w:fonts '+W+'><w:font w:name="Pretendard"><w:altName w:val="맑은 고딕"/><w:charset w:val="81"/><w:family w:val="swiss"/><w:pitch w:val="variable"/></w:font></w:fonts>',
+  'word/document.xml':head+'<w:document '+W+'><w:body>'+records.map((_,n)=>page(n)).join('')+tiny()+'<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="720" w:right="720" w:bottom="576" w:left="720" w:header="216" w:footer="216" w:gutter="0"/></w:sectPr></w:body></w:document>'};
+}
+function exportComparison(id,word){
  let records=[];
  if(!$('tr').hidden){
   const group=trSet(),a=group[TB],b=group[TS];
@@ -1482,11 +1523,12 @@ function exportComparison(id){
  }
  if(!records.length){$('hpHelp').textContent='비교할 기록을 먼저 선택해 주세요.';return}
  const link=document.createElement('a');
- link.href=URL.createObjectURL(xlsxZip(xlsxFiles(records)));
- link.download='Pinpoint_시험결과비교표.xlsx';document.body.append(link);link.click();link.remove();
+ link.href=URL.createObjectURL(word?new Blob([xlsxZip(docxFiles(records))],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}):xlsxZip(xlsxFiles(records)));
+ link.download='Pinpoint_시험결과비교표.'+(word?'docx':'xlsx');document.body.append(link);link.click();link.remove();
  setTimeout(()=>URL.revokeObjectURL(link.href),30000);
 }
 $('xpDownload').onclick=()=>exportComparison();
+$('wdDownload').onclick=()=>exportComparison(null,1);
 
 function historyPrintState(){
  const dates=!$('tr').hidden;
@@ -1494,8 +1536,9 @@ function historyPrintState(){
  $('hpPrint').disabled=!count;
  $('xpDownload').disabled=!count||(dates&&!$('tbase'));
  $('xpDownload').textContent=dates?'엑셀 다운로드':count?'엑셀 다운로드 ('+count+'개)':'엑셀 다운로드';
+ $('wdDownload').disabled=$('xpDownload').disabled;$('wdDownload').textContent=$('xpDownload').textContent.replace('엑셀','워드');
  $('hpPrint').textContent=(count?(dates?'날짜별 비교':count+'개 기록')+' ':'')+'PDF 저장 · 인쇄';
- $('hpHelp').textContent=count?(dates?($('tbase')?'선택한 두 실험을 엑셀 비교표로 저장할 수 있어요.':'두 번째 이후 날짜를 선택하면 엑셀로 저장할 수 있어요.'):'목록에 보이는 기록을 엑셀 파일 하나에 시트별로 저장해요.'):'출력할 기록이 없어요.';
+ $('hpHelp').textContent=count?(dates?($('tbase')?'선택한 두 실험을 엑셀이나 워드 비교표로 저장할 수 있어요.':'두 번째 이후 날짜를 선택하면 엑셀이나 워드로 저장할 수 있어요.'):'목록에 보이는 기록을 파일 하나에 저장해요. 엑셀은 시트별로, 워드는 쪽별로 나눠요.'):'출력할 기록이 없어요.';
 }
 new MutationObserver(historyPrintState).observe($('tr'),{childList:true,attributes:true,attributeFilter:['hidden']});
 function historyPaper(){
@@ -1567,7 +1610,7 @@ function drawHis() {
   const A = hisGet(); $('hx').hidden = !A.length; $('hn').textContent = A.length ? `기록 ${A.length}개가 있어요. ` : '';
   $('hl').innerHTML = A.length ? A.map(r => {
     const s = sum(r), m = h(memoOf(r)).replace(/\n/g, '<br>');
-    return `<li class="c" data-id="${h(r.id)}"><div class="hhd"><div><h2>${h(r.name)}</h2><p class="soft">${stamp(r.at)}에 저장${r.from === 'own' ? '' : ' [예시]'}</p></div><div class="btns">${ask === r.id ? '<p role="alert"><b>이 기록을 지울까요? 지우면 되돌릴 수 없어요.</b></p><button class="sm" data-a="del">지우기</button><button class="sm" data-a="no">그대로 두기</button>' : '<button class="btn g" data-a="open">다시 열기</button><button class="sm" data-a="xlsx">엑셀 다운로드</button><button class="sm" data-a="pdf">PDF 보고서로 받기</button><button class="sm" data-a="ask">지우기</button>'}</div></div>
+    return `<li class="c" data-id="${h(r.id)}"><div class="hhd"><div><h2>${h(r.name)}</h2><p class="soft">${stamp(r.at)}에 저장${r.from === 'own' ? '' : ' [예시]'}</p></div><div class="btns">${ask === r.id ? '<p role="alert"><b>이 기록을 지울까요? 지우면 되돌릴 수 없어요.</b></p><button class="sm" data-a="del">지우기</button><button class="sm" data-a="no">그대로 두기</button>' : '<button class="btn g" data-a="open">다시 열기</button><button class="sm" data-a="xlsx">엑셀 다운로드</button><button class="sm" data-a="docx">워드 다운로드</button><button class="sm" data-a="pdf">PDF 보고서로 받기</button><button class="sm" data-a="ask">지우기</button>'}</div></div>
 <div class="hbody"><div class="hmm">${pairMm(dateCaption('기준 날짜',dOf(r.v.date[0],r.at)), s.a, dateCaption('비교 날짜',dOf(r.v.date[1],r.at)), s.b)}<p class="tsay">${s.ok ? sayD(s.d) : '지름을 비교할 수 없어요'}</p></div>
 <dl><div><dt>달라진 조건 ${s.diff.length}개</dt><dd>${s.diff.map(x => `<span class="hchip">${x}</span>`).join('') || '없음'}</dd></div><div><dt>빠진 기록 ${s.miss.length}개</dt><dd>${s.miss.map(x => `<span class="hchip m">${x}</span>`).join('') || '없음'}</dd></div><div><dt>내 판단 메모</dt><dd>${m || '<span class="soft">아직 적지 않았어요</span>'}</dd></div></dl></div></li>`;
   }).join('') : '<li class="c"><h2>아직 저장한 기록이 없어요</h2><p>비교 화면에서 "저장하기"를 누르면 여기에 쌓여요.</p><div class="btns"><button class="btn" data-a="in">보고서 넣기</button></div></li>';
@@ -1577,6 +1620,7 @@ $('hl').onclick = e => {
   const b = e.target.closest('button'); if (!b) return; const id = b.closest('li.c').dataset.id, a = b.dataset.a;
   if (a === 'in') return go('in', 1);
   if (a === 'xlsx') return exportComparison(id);
+  if (a === 'docx') return exportComparison(id, 1);
   if (a === 'pdf') { const r = hisGet().find(x => x.id === id); return r ? printRec(r) : drawHis(); }
   if (a === 'open') {
     const r = hisGet().find(x => x.id === id); if (!r) return drawHis();
