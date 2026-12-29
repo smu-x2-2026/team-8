@@ -551,7 +551,7 @@ nav [aria-current],.nav button[aria-current],.mode [aria-current]{background:#d3
  @media(max-height:510px) and (min-width:641px){body>.page>header{padding-block:calc(4px + env(safe-area-inset-top,0px)) 4px}}
 }
 @media print{#pp-head-space{display:none!important}}
-</style><style id="draft-keep">#dbar{margin:16px 0}#dbar>div,#dbox li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}#dbar>div{padding:16px 24px;border:1px solid #1d5cff;border-radius:8px;background:#f0f4ff}#dbar b,#dbox b{font-weight:600;font-size:16px;overflow-wrap:anywhere}#dbar p,#dbox p{margin:2px 0 0;color:#4a5f96;font-size:15px;line-height:1.6;overflow-wrap:anywhere}#dbar p b,#dbox p b{color:#111}#dbar>div>div,#dbox li>div{min-width:0}#dbar .btns,#dbox .btns{margin:0;gap:8px;align-items:center}#dbar .btns .sm{background:#fff}#dbox{margin:20px 0 4px;padding:20px 24px;border:1px solid #c9d8ff;border-radius:8px}#dbox h2{font-size:20px;font-weight:600;margin:0}#dbox ul{list-style:none;margin:12px 0 0;padding:0}#dbox li{padding:14px 0;border-top:1px solid #c9d8ff}#dbox li:last-child{padding-bottom:0}.dmsg{margin:10px 0 0;color:#4a5f96;font-size:14px}.dmsg:empty{display:none}#fix:not(.labon) .labbox .dmsg{display:none}@media(max-width:640px){#dbar>div,#dbox{padding:16px}#dbar>div,#dbox li{flex-direction:column;align-items:stretch}}@media print{#dbar,#dbox{display:none!important}}</style>
+</style><style id="usual-range">#usual .pp-head{margin-bottom:6px}#usual .us-say{margin:0;font-size:17px;font-weight:600;line-height:1.5;color:#111111}#usual svg{display:block;width:100%;max-width:480px;margin:8px auto 4px}#usual p.us-cap{margin:6px 0 0;font-size:13px;line-height:1.65;color:#4a5f96}</style><style id="draft-keep">#dbar{margin:16px 0}#dbar>div,#dbox li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}#dbar>div{padding:16px 24px;border:1px solid #1d5cff;border-radius:8px;background:#f0f4ff}#dbar b,#dbox b{font-weight:600;font-size:16px;overflow-wrap:anywhere}#dbar p,#dbox p{margin:2px 0 0;color:#4a5f96;font-size:15px;line-height:1.6;overflow-wrap:anywhere}#dbar p b,#dbox p b{color:#111}#dbar>div>div,#dbox li>div{min-width:0}#dbar .btns,#dbox .btns{margin:0;gap:8px;align-items:center}#dbar .btns .sm{background:#fff}#dbox{margin:20px 0 4px;padding:20px 24px;border:1px solid #c9d8ff;border-radius:8px}#dbox h2{font-size:20px;font-weight:600;margin:0}#dbox ul{list-style:none;margin:12px 0 0;padding:0}#dbox li{padding:14px 0;border-top:1px solid #c9d8ff}#dbox li:last-child{padding-bottom:0}.dmsg{margin:10px 0 0;color:#4a5f96;font-size:14px}.dmsg:empty{display:none}#fix:not(.labon) .labbox .dmsg{display:none}@media(max-width:640px){#dbar>div,#dbox{padding:16px}#dbar>div,#dbox li{flex-direction:column;align-items:stretch}}@media print{#dbar,#dbox{display:none!important}}</style>
 <style id="xp-download-style">@media screen{
 #hist .hpActions{max-width:100%;min-width:0}
 #hist .hpActions .btn{margin:0;justify-content:center}#hist .hpActions{justify-content:flex-start}#hist #hpHelp{text-align:left}
@@ -639,7 +639,7 @@ nav [aria-current],.nav button[aria-current],.mode [aria-current]{background:#d3
 <p class="dmsg"></p>
 </section>
 <section id="cmp" hidden><div class="labbox c" id="lpick"></div>
-<div class="hero"><div class="say"><h1 tabindex="-1" id="ttl" aria-live="polite"></h1><div id="result-bars"></div><p id="what"></p><span class="ex" id="ex"></span></div><div class="dif" id="dif"></div></div>
+<div class="hero"><div class="say"><h1 tabindex="-1" id="ttl" aria-live="polite"></h1><div id="result-bars"></div><div id="usual"></div><p id="what"></p><span class="ex" id="ex"></span></div><div class="dif" id="dif"></div></div>
 <div class="grid"><div class="c s12" id="w9"><h2>조건 9개 비교</h2><p>조각을 누르면 무엇이 어떻게 다른지 그림으로 보여 줘요.</p><div class="w9"><div id="wh"></div><div class="det" id="det" aria-live="polite"></div></div><details><summary>9개를 표로 보기</summary><p class="cap" style="margin-top:4px">다른 조건, 빠진 기록, 같은 조건 순서로 보여 줘요.</p><ul class="rows" id="cond"></ul></details></div>
 <div class="c s8" id="why9"><h2>왜 달라졌을까요?</h2><p>달라진 조건이 억제대 크기에 주는 영향을 자료에서 찾아 비교해 봤어요. 조건 하나만 보고 원인이라고 정할 수는 없어요.</p><div id="rs"></div></div>
 <div class="c s4" id="pmc"><h2>억제대 지름</h2><div id="pm"></div><p class="cap">억제대를 위에서 본 모습이에요. 두 원은 같은 비율로 그렸어요.</p></div>
@@ -850,7 +850,7 @@ function drawCmp(){const a=num('mm',0),b=num('mm',1),ok=a>0&&b>0,d=gap(a,b),D=re
  $('ttl').innerHTML=!ok?'두 지름을 숫자로<br>적어 주세요':d?`이번 억제대가<br>${Math.abs(d)}mm 더 ${d>0?'커요':'작아요'}`:'두 억제대의<br>크기가 같아요';
  $('what').innerHTML=['drug','strain'].map(k=>`${nm(k)}: ${st(k)==='s'?h(val(k,0)):say(k)}`).join('<br>');
  $('ex').hidden=from==='own';$('ex').textContent=from==='sample'?'[예시] 지어낸 시험 값이에요':'[예시] 값을 고쳐서 비교한 결과예요';
- $('result-bars').innerHTML=resultBars(a,b);refreshConditions();
+ $('result-bars').innerHTML=resultBars(a,b);drawUsual();refreshConditions();
  if(!pick)pick=D[0]||M[0]||S[0];choose(pick);drawPair();drawCond();drawSave();$('memo').value=MEMO[0];
  $('rs').innerHTML=(D.length?D.map(k=>`<div class="why1"><h3>${head(k)}</h3><p>${K9[k][0]}${src(k)}</p><span class="fit">${ok&&d?FIT[fit(k)]:'지름 차이가 없어서 비교할 수 없어요'}</span><p>${K9[k][3]}</p></div>`).join(''):`<div class="why1"><h3>기록된 조건은 모두 같아요</h3><p>${M.length?'빠진 기록에 까닭이 있을 수 있어요. 아래 기록부터 찾아 보세요.':'여기 없는 다른 조건이 달랐을 수 있어요.'}</p></div>`)+(M.length?`<div class="why1"><h3>기록이 없어서 아직 알 수 없는 것</h3><ul class="mis" style="margin-top:10px">${M.map(k=>`<li><span><b>${nm(k)}</b> ${say(k)}</span><button class="sm" data-k="${k}" aria-label="${nm(k)} 적으러 가기">적으러 가기</button></li>`).join('')}</ul></div>`:'');
  $('rs').querySelectorAll('button').forEach(b=>b.onclick=()=>toCell(b.dataset.k))}
@@ -1612,6 +1612,26 @@ function testsOf(A) {
     else T.push({ mm, v, ex: r.from !== 'own' });
   }
   return { T: T.sort((a, b) => a.v.date < b.v.date ? -1 : a.v.date > b.v.date ? 1 : 0), skip };
+}
+// ---- 평소 범위. 이번 시험보다 앞선 날짜에 같은 후보 물질과 균주로 한 시험의 가장 작은 값부터 가장 큰 값까지
+const USMIN = 3; // 앞선 시험이 이보다 적으면 범위를 말하지 않는다
+function usual() {
+  const mm = num('mm', 1), drug = val('drug', 1), strain = val('strain', 1); if (!(mm > 0) || !val('date', 1) || !drug || !strain) return { need: true };
+  // 손대지 않은 예시는 예시 시험끼리 견준다. 내 기록만 있는 비교에는 예시를 넣지 않는다
+  const now = { id: 'now', at: Date.now(), v: JSON.parse(JSON.stringify(V)), memo: [], from: 'own' }, sample = from === 'sample';
+  const all = sample ? TEXA : testsOf([now, ...hisGet().filter(r => from !== 'own' || r.from === 'own')]).T, day = dOf(val('date', 1), Date.now());
+  const P = all.filter(t => t.v.date < day && nk('drug', t.v.drug) === key('drug', 1) && nk('strain', t.v.strain) === key('strain', 1)), X = P.map(t => t.mm);
+  const cur = { v: Object.fromEntries(F.map(([k]) => [k, val(k, 1)])) };
+  return { mm, P, lo: Math.min(...X), hi: Math.max(...X), n: P.length, odd: P.filter(t => two(t, cur, () => by('d')).length).length, ex: sample || P.some(t => t.ex) };
+}
+function drawUsual() {
+  const u = usual(), box = (tag, body) => `<div class="pp-result"><div class="pp-head"><strong>평소 범위</strong>${tag ? `<span>${tag}</span>` : ''}</div>${body}</div>`;
+  if (u.need) return $('usual').innerHTML = box('', '<p class="us-cap">이번 시험의 날짜, 억제대 지름, 후보 물질, 균주를 적으면 앞선 시험과 비교해요.</p>');
+  if (u.n < USMIN) return $('usual').innerHTML = box('', `<p class="us-cap">같은 후보 물질과 균주로 한 앞선 시험이 ${USMIN}번 이상 있어야 볼 수 있어요. 지금은 ${u.n}번 있어요. 비교를 저장하면 쌓여요.</p>`);
+  const { mm, lo, hi, n } = u, g = mm < lo ? gap(lo, mm) : mm > hi ? gap(hi, mm) : 0, say = g ? `이번 값은 평소 범위보다 ${Math.abs(g)}mm 더 ${g < 0 ? '작아요' : '커요'}` : '이번 값은 평소 범위 안에 있어요';
+  const a = Math.min(lo, mm), b = Math.max(hi, mm), pd = Math.max(1, (b - a) * .15), x = v => +(30 + (v - a + pd) / (b - a + 2 * pd) * 340).toFixed(1), mid = Math.min(310, Math.max(90, (x(lo) + x(hi)) / 2)), rg = lo === hi ? `${lo}mm` : `${lo}~${hi}mm`;
+  const tx = (X, y, s, w) => `<text x="${X}" y="${y}" text-anchor="middle" font-size="15" font-weight="${w}" fill="#111111">${s}</text>`;
+  $('usual').innerHTML = box('', `<p class="us-say">${say}</p><svg viewBox="0 0 400 112" role="img" aria-label="앞선 시험 ${n}번의 범위 ${rg}, 이번 ${mm}mm">${tx(mid, 18, '평소 ' + rg, 400)}<rect x="${x(lo) - 9}" y="32" width="${(x(hi) - x(lo) + 18).toFixed(1)}" height="36" rx="6" fill="#7aa2ff"/><path d="M14 50H386" stroke="#7aa2ff" stroke-width="2"/>${u.P.map(t => `<circle cx="${x(t.mm)}" cy="50" r="6" fill="#fff" stroke="#111111" stroke-width="2"/>`).join('')}<path d="M${x(mm)} 50V86" stroke="#111111" stroke-width="2"/><circle cx="${x(mm)}" cy="50" r="${u.P.some(t => t.mm === mm) ? 3.5 : 7}" fill="#111111"/>${tx(Math.min(350, Math.max(50, x(mm))), 104, '이번 ' + mm + 'mm', 700)}</svg><p class="us-cap">하늘색 칸은 앞선 시험 ${n}번에서 나온 가장 작은 값부터 가장 큰 값까지예요. 흰 점은 앞선 시험, 검은 점은 이번 시험이에요. 값이 같으면 점이 겹쳐요.${u.odd ? ` 앞선 시험 중 ${u.odd}번은 이번과 다른 조건이 있어요.` : ''} 정상 범위라는 뜻은 아니에요.${u.ex ? ' [예시] 값이 들어 있어요.' : ''}</p>`);
 }
 const two = (a, b, f) => withV({ v: Object.fromEntries(F.map(([k]) => [k, [a.v[k], b.v[k]]])) }, f);
 const TEXA = [['2026-10-13', '31.5', '4.0', 'MH-21', '가로와 세로의 평균', '35°C, 18시간'], ['2026-10-27', '32', '4.0', 'MH-21', '가로와 세로의 평균', '35°C, 18시간'], ['2026-11-10', '29.5', '4.5', 'MH-22', '가로와 세로의 평균', '35°C, 18시간'], ['2026-11-24', '31.5', '4.0', 'MH-24', '가로와 세로의 평균', '35°C, 18시간'], ['2026-12-08', '32', '4.0', 'MH-24', '가로와 세로의 평균', '35°C, 18시간'], ['2026-12-22', '28.5', '4.8', 'MH-27', '가로와 세로의 평균', '35°C, 18시간']]
