@@ -2,7 +2,7 @@
 
 **억제대 크기가 이전과 다를 때, 달라진 조건을 찾아 드려요.**
 
-**[바로 써 보기](https://pinpoint-orpin-ten.vercel.app/)** | **[2분 시연 영상](https://youtu.be/Uy8jmauC1xQ)**
+**[바로 써 보기](https://pinpoint-orpin-ten.vercel.app/)** | **[2분 시연 영상](https://youtu.be/BD0eqnYZfPI)**
 
 ![Pinpoint 홈 화면](docs/readme/1-home.png)
 
@@ -66,7 +66,7 @@ PDF, 워드, 한글, 사진을 넣으면 칸이 채워집니다. 사진 속 글�
 - 기획서: [v3 (12/29)](docs/1-plan/project-plan-v3.html)
 - 첫 화면(Day1, AI 앱 빌더):
 - 배포 URL: https://pinpoint-orpin-ten.vercel.app/
-- 시연 영상: https://youtu.be/Uy8jmauC1xQ
+- 시연 영상: https://youtu.be/BD0eqnYZfPI
 - 공유 시트 조 탭:
 
 ## 문서 (날마다 여기에 올립니다)
