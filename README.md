@@ -2,7 +2,7 @@
 
 **억제대 크기가 이전과 다를 때, 달라진 조건을 찾아 드려요.**
 
-**[바로 써 보기](https://dltofk0123-prog.github.io/pinpoint/)** | **[2분 시연 영상](https://youtu.be/Uy8jmauC1xQ)**
+**[바로 써 보기](https://pinpoint-orpin-ten.vercel.app/)** | **[2분 시연 영상](https://youtu.be/Uy8jmauC1xQ)**
 
 ![Pinpoint 홈 화면](docs/readme/1-home.png)
 
@@ -38,7 +38,7 @@ PDF, 워드, 한글, 사진을 넣으면 칸이 채워집니다. 사진 속 글�
 > 그림에 나오는 물질, 균주, 날짜, 값은 모두 지어낸 [예시]입니다.
 
 ## 써 보기
-1. [https://dltofk0123-prog.github.io/pinpoint/](https://dltofk0123-prog.github.io/pinpoint/)을 엽니다. 설치나 로그인은 없습니다. 처음 열 때 약 11MB를 받습니다.
+1. [https://pinpoint-orpin-ten.vercel.app/](https://pinpoint-orpin-ten.vercel.app/)을 엽니다. 설치나 로그인은 없습니다. 처음 열 때 약 11MB를 받습니다.
 2. **예시로 먼저 보기**를 누르면 보고서 없이도 비교 화면을 볼 수 있습니다.
 3. 인터넷 없이 쓰려면 [index.html](index.html)을 내려받아 두 번 눌러 엽니다.
 
@@ -64,7 +64,7 @@ PDF, 워드, 한글, 사진을 넣으면 칸이 채워집니다. 사진 속 글�
 
 ## 링크
 - 첫 화면(Day1, AI 앱 빌더):
-- 배포 URL: https://dltofk0123-prog.github.io/pinpoint/
+- 배포 URL: https://pinpoint-orpin-ten.vercel.app/
 - 시연 영상: https://youtu.be/Uy8jmauC1xQ
 - 공유 시트 조 탭:
 
